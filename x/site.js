@@ -2,7 +2,7 @@
   var host=location.hostname.replace(/^www\./,'');
   var x=new XMLHttpRequest(); x.open('GET','https://hmrfamily.life/x/sites.json',false); try{x.send();}catch(e){}
   var db={sites:{},kinds:{}}; try{db=JSON.parse(x.responseText);}catch(e){}
-  var s=db.sites[host]||{t:host,p:'A new site in the elevat.ing family of websites.',k:'fun'};
+  var s=db.sites[host]||{t:host,p:'A new site in the elevat.ing family of websites.',k:'fun',u:1};
   var k=db.kinds[s.k]||db.kinds.fun||{sub:'',b:[]};
   window.HMRSITE={db:db,s:s,host:host};
   document.title=s.t+' | '+host;
@@ -50,6 +50,22 @@
   var a=el('div','idea fs-intro');
   a.appendChild(el('h2',null,'This site is not finished yet'));
   a.appendChild(el('p',null,'We are a very small team, and we are not done with our mission. We are working to have our websites done by early 2027. Until then, here is a game to play.'));
+  /* Leo, Dec 5 2026 17:59: each placeholder says what we plan to do with the site, lets the visitor give input, and links to the elevating sites. */
+  var pl=el('p',null,''); var plb=el('b',null,'Our plan for this site: '); pl.appendChild(plb); pl.appendChild(d.createTextNode((!S.s.u&&S.s.p)||'We have not written the plan for this one yet. Tell us what it should be.')); a.appendChild(pl);
+  var say=el('details','fs-say'); var sm=el('summary','btn primary','Give us your input'); sm.style.cssText='display:inline-block;cursor:pointer;list-style:none'; say.appendChild(sm);
+  var fm=el('form'); fm.style.cssText='margin-top:12px;max-width:640px';
+  var hp=el('input'); hp.type='checkbox'; hp.name='botcheck'; hp.tabIndex=-1; hp.setAttribute('aria-hidden','true'); hp.style.cssText='position:absolute;left:-9999px'; fm.appendChild(hp);
+  var lb=el('label',null,'What would you like this site to be? What should we change about the plan?'); lb.htmlFor='fs-msg'; lb.style.cssText='display:block;font-weight:700;margin:8px 0 4px'; fm.appendChild(lb);
+  var ta=el('textarea'); ta.id='fs-msg'; ta.name='message'; ta.required=true; ta.style.cssText='width:100%;box-sizing:border-box;min-height:96px;font:inherit;padding:10px;border-radius:12px'; fm.appendChild(ta);
+  var le=el('label',null,'Email, only if you want a reply'); le.htmlFor='fs-email'; le.style.cssText='display:block;font-weight:700;margin:8px 0 4px'; fm.appendChild(le);
+  var em=el('input'); em.id='fs-email'; em.type='email'; em.name='email'; em.autocomplete='email'; em.style.cssText='width:100%;box-sizing:border-box;font:inherit;padding:10px;border-radius:12px'; fm.appendChild(em);
+  var sb=el('button','btn primary','Send'); sb.type='submit'; sb.style.marginTop='10px'; var sbw=el('p'); sbw.appendChild(sb); fm.appendChild(sbw);
+  var sn=el('p','small','Your words go to our small team. Nothing is sent until you press Send.'); sn.setAttribute('role','status'); fm.appendChild(sn);
+  fm.addEventListener('submit',function(e){ e.preventDefault(); if(hp.checked) return; var msg=ta.value.trim(); if(!msg) return; sb.disabled=true; sn.textContent='Sending';
+    var body={access_key:'436d16c6-bfff-4931-aace-95f12a6726ad',subject:S.host+' placeholder: visitor input',from_name:S.host,message:msg,page:location.href,botcheck:''}; if(em.value.trim()) body.email=em.value.trim();
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.ok;},function(){return false;}).then(function(ok){ if(ok){ta.value=''; sn.textContent='Sent. Thank you. We read every note.';} else {sn.textContent='That did not send. Please try again in a moment.';} sb.disabled=false; }); });
+  say.appendChild(fm); a.appendChild(say);
+  var ep=el('p'); ep.style.marginTop='12px'; var ea=el('a','btn','See all our sites at elevat.ing'); ea.href='https://elevat.ing/'; ep.appendChild(ea); a.appendChild(ep);
   sec.appendChild(a);
   var g=el('div','idea fs-game');
   g.appendChild(el('h2',null,'Play Fennsmash'));

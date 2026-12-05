@@ -664,6 +664,1441 @@
    "t": "Renegade Monster",
    "p": "A monster that breaks the rules for fun. Quick to try, easy to share.",
    "k": "fun"
+  },
+  "65plus.help": {
+   "t": "65plus.help",
+   "p": "Idea: free plain-language chat assistant for seniors' tech and daily questions.",
+   "k": "fun"
+  },
+  "65plus.online": {
+   "t": "65plus.online",
+   "p": "Plain-English AI help for people 65 and up.",
+   "k": "fun"
+  },
+  "adulting.pro": {
+   "t": "adulting.pro",
+   "p": "Grown-up life skills, one small win at a time.",
+   "k": "fun"
+  },
+  "agentwhisperer.pro": {
+   "t": "agentwhisperer.pro",
+   "p": "Tips for getting AI agents to do what you mean.",
+   "k": "fun"
+  },
+  "agewell.help": {
+   "t": "agewell.help",
+   "p": "Idea: free daily tips for older adults.",
+   "k": "fun"
+  },
+  "agingwell.help": {
+   "t": "agingwell.help",
+   "p": "Idea: free home safety and wellbeing checklist.",
+   "k": "fun"
+  },
+  "aianimator.pro": {
+   "t": "aianimator.pro",
+   "p": "An AI animator for short, simple explainer clips.",
+   "k": "fun"
+  },
+  "aiathome.help": {
+   "t": "aiathome.help",
+   "p": "Idea: free daily how-to cards.",
+   "k": "fun"
+  },
+  "aiathome.online": {
+   "t": "aiathome.online",
+   "p": "Gentle first steps with AI at home.",
+   "k": "fun"
+  },
+  "aibasics.help": {
+   "t": "aibasics.help",
+   "p": "Idea: free glossary and walkthroughs.",
+   "k": "fun"
+  },
+  "aicorner.help": {
+   "t": "aicorner.help",
+   "p": "Idea: free assistant for daily tech questions.",
+   "k": "fun"
+  },
+  "aidog.dog": {
+   "t": "aidog.dog",
+   "p": "AI tools for dog owners: training plans, health notes, walk logs.",
+   "k": "fun"
+  },
+  "aiforboomers.help": {
+   "t": "aiforboomers.help",
+   "p": "Idea: free ten-minute AI intro.",
+   "k": "fun"
+  },
+  "aiforboomers.online": {
+   "t": "aiforboomers.online",
+   "p": "AI explained for boomers, no jargon.",
+   "k": "fun"
+  },
+  "aiforelders.help": {
+   "t": "aiforelders.help",
+   "p": "Idea: a free chat that answers everyday tech questions.",
+   "k": "fun"
+  },
+  "aiforgrandma.help": {
+   "t": "aiforgrandma.help",
+   "p": "Idea: a free, gentle demo of AI made for grandmas.",
+   "k": "fun"
+  },
+  "aiforgrandpa.help": {
+   "t": "aiforgrandpa.help",
+   "p": "Idea: a free, gentle demo of AI made for grandpas.",
+   "k": "fun"
+  },
+  "aiforgrandpa.online": {
+   "t": "aiforgrandpa.online",
+   "p": "AI help made for grandpas.",
+   "k": "fun"
+  },
+  "aiforgrandparents.help": {
+   "t": "aiforgrandparents.help",
+   "p": "Idea: a free starter guide to AI for grandparents.",
+   "k": "fun"
+  },
+  "aiformyparents.com": {
+   "t": "aiformyparents.com",
+   "p": "A plain-language introduction to AI for parents.",
+   "k": "fun"
+  },
+  "aiforoldtimers.com": {
+   "t": "aiforoldtimers.com",
+   "p": "A friendly, funny AI guide for old-timers.",
+   "k": "fun"
+  },
+  "aiillustrator.pro": {
+   "t": "aiillustrator.pro",
+   "p": "An AI illustrator for small projects.",
+   "k": "fun"
+  },
+  "aiisfriendly.help": {
+   "t": "aiisfriendly.help",
+   "p": "Idea: a free demo for first-time AI users.",
+   "k": "fun"
+  },
+  "aiissafe.help": {
+   "t": "aiissafe.help",
+   "p": "Idea: paste a message you are unsure about, and get a plain answer on whether it looks like a scam.",
+   "k": "fun"
+  },
+  "aimadesafe.help": {
+   "t": "aimadesafe.help",
+   "p": "Idea: a free checker for web pages that look suspicious.",
+   "k": "fun"
+  },
+  "aimadesimple.help": {
+   "t": "aimadesimple.help",
+   "p": "Idea: a free chat that explains AI in plain words.",
+   "k": "fun"
+  },
+  "aimentor.ing": {
+   "t": "aimentor.ing",
+   "p": "An AI mentor that helps you learn any skill.",
+   "k": "fun"
+  },
+  "aiparlor.help": {
+   "t": "aiparlor.help",
+   "p": "Idea: a free, friendly daily chat.",
+   "k": "fun"
+  },
+  "aiporch.help": {
+   "t": "aiporch.help",
+   "p": "Idea: simple big-button AI chat for seniors, no signup.",
+   "k": "fun"
+  },
+  "aistorytell.ing": {
+   "t": "aistorytell.ing",
+   "p": "Make stories with AI, for kids and grown-ups.",
+   "k": "fun"
+  },
+  "aistoryteller.pro": {
+   "t": "aistoryteller.pro",
+   "p": "The pro version of AI storytelling.",
+   "k": "fun"
+  },
+  "aistrategist.pro": {
+   "t": "aistrategist.pro",
+   "p": "An AI strategist for small businesses.",
+   "k": "fun"
+  },
+  "aitamer.pro": {
+   "t": "aitamer.pro",
+   "p": "Taming AI: keep it useful, honest and safe.",
+   "k": "fun"
+  },
+  "aiwithgrandma.help": {
+   "t": "aiwithgrandma.help",
+   "p": "Idea: simple video and chat intro to AI for grandmas.",
+   "k": "fun"
+  },
+  "aiwithgrandma.online": {
+   "t": "aiwithgrandma.online",
+   "p": "Learn AI together with grandma.",
+   "k": "fun"
+  },
+  "aiwithgrandpa.help": {
+   "t": "aiwithgrandpa.help",
+   "p": "Idea: simple intro to AI for grandpas.",
+   "k": "fun"
+  },
+  "aiwithnana.help": {
+   "t": "aiwithnana.help",
+   "p": "Idea: first steps with AI in plain language.",
+   "k": "fun"
+  },
+  "aiwrangler.pro": {
+   "t": "aiwrangler.pro",
+   "p": "Wrangling AI tools so they work together.",
+   "k": "fun"
+  },
+  "allinoneai.help": {
+   "t": "allinoneai.help",
+   "p": "Idea: plain-English guide to AI tools.",
+   "k": "fun"
+  },
+  "allinoneai.online": {
+   "t": "allinoneai.online",
+   "p": "One place for all your everyday AI help.",
+   "k": "fun"
+  },
+  "allinonehelp.help": {
+   "t": "allinonehelp.help",
+   "p": "Idea: curated simple guides for common tasks.",
+   "k": "fun"
+  },
+  "almostpro.pro": {
+   "t": "almostpro.pro",
+   "p": "For people who are almost pros, and proud of it.",
+   "k": "fun"
+  },
+  "armchairexpert.pro": {
+   "t": "armchairexpert.pro",
+   "p": "A home for armchair experts and their hot takes.",
+   "k": "fun"
+  },
+  "askbox.help": {
+   "t": "askbox.help",
+   "p": "Idea: free anonymous Q&A for groups.",
+   "k": "fun"
+  },
+  "askgrandma.fun": {
+   "t": "askgrandma.fun",
+   "p": "Idea: one wise tip per day.",
+   "k": "fun"
+  },
+  "askgrandma.help": {
+   "t": "askgrandma.help",
+   "p": "Idea: practical tips in a friendly voice.",
+   "k": "fun"
+  },
+  "askgrandpa.help": {
+   "t": "askgrandpa.help",
+   "p": "Idea: DIY tips in friendly voice.",
+   "k": "fun"
+  },
+  "askgrandpa.online": {
+   "t": "askgrandpa.online",
+   "p": "Ask grandpa anything, with AI backup.",
+   "k": "fun"
+  },
+  "askgranny.help": {
+   "t": "askgranny.help",
+   "p": "Idea: daily tips with a granny's wisdom.",
+   "k": "fun"
+  },
+  "askmeai.help": {
+   "t": "askmeai.help",
+   "p": "Idea: simple AI Q&A box.",
+   "k": "fun"
+  },
+  "askmeai.online": {
+   "t": "askmeai.online",
+   "p": "Ask a friendly AI your questions.",
+   "k": "fun"
+  },
+  "asknana.help": {
+   "t": "asknana.help",
+   "p": "Idea: encouraging daily message.",
+   "k": "fun"
+  },
+  "askpapa.help": {
+   "t": "askpapa.help",
+   "p": "Idea: daily dad-style tips.",
+   "k": "fun"
+  },
+  "askthenurse.help": {
+   "t": "askthenurse.help",
+   "p": "Idea: help writing down what to ask your clinician.",
+   "k": "fun"
+  },
+  "backseatdriver.pro": {
+   "t": "backseatdriver.pro",
+   "p": "Funny gifts and memes for backseat drivers.",
+   "k": "fun"
+  },
+  "backyardchef.pro": {
+   "t": "backyardchef.pro",
+   "p": "Recipes and grilling tips for backyard chefs.",
+   "k": "fun"
+  },
+  "bedtime.monster": {
+   "t": "bedtime.monster",
+   "p": "Bedtime stories where the monster is the nice one.",
+   "k": "fun"
+  },
+  "billhelper.help": {
+   "t": "billhelper.help",
+   "p": "Idea: upload a bill, get plain-English summary.",
+   "k": "fun"
+  },
+  "bingewatch.pro": {
+   "t": "bingewatch.pro",
+   "p": "What to binge next, picked for you.",
+   "k": "fun"
+  },
+  "bodyworker.pro": {
+   "t": "bodyworker.pro",
+   "p": "A directory and guide for bodyworkers.",
+   "k": "fun"
+  },
+  "boomerai.help": {
+   "t": "boomerai.help",
+   "p": "Idea: simple intro pages to AI.",
+   "k": "fun"
+  },
+  "boomerhelper.help": {
+   "t": "boomerhelper.help",
+   "p": "Idea: step-by-step phone and AI guides.",
+   "k": "fun"
+  },
+  "boomershelper.help": {
+   "t": "boomershelper.help",
+   "p": "Idea: a simple FAQ for everyday tech.",
+   "k": "fun"
+  },
+  "bottrainer.pro": {
+   "t": "bottrainer.pro",
+   "p": "Train your own AI bot, step by step.",
+   "k": "fun"
+  },
+  "breathcoach.pro": {
+   "t": "breathcoach.pro",
+   "p": "Simple breathing practices, coached.",
+   "k": "fun"
+  },
+  "budtend.ing": {
+   "t": "budtend.ing",
+   "p": "Learn what a budtender knows, where it is legal.",
+   "k": "fun"
+  },
+  "bugslayer.pro": {
+   "t": "bugslayer.pro",
+   "p": "For coders who slay bugs.",
+   "k": "fun"
+  },
+  "buttonmasher.pro": {
+   "t": "buttonmasher.pro",
+   "p": "For gamers who mash buttons and win anyway.",
+   "k": "fun"
+  },
+  "callgrandma.help": {
+   "t": "callgrandma.help",
+   "p": "Idea: nudges to call grandma.",
+   "k": "fun"
+  },
+  "callgrandpa.help": {
+   "t": "callgrandpa.help",
+   "p": "Idea: nudges to call grandpa.",
+   "k": "fun"
+  },
+  "captionwriter.pro": {
+   "t": "captionwriter.pro",
+   "p": "Captions for posts and videos, written fast.",
+   "k": "fun"
+  },
+  "caregiverai.help": {
+   "t": "caregiverai.help",
+   "p": "Idea: a starter checklist for new caregivers.",
+   "k": "fun"
+  },
+  "caregiverhelp.help": {
+   "t": "caregiverhelp.help",
+   "p": "Idea: curated links and guides.",
+   "k": "fun"
+  },
+  "caregiverhub.help": {
+   "t": "caregiverhub.help",
+   "p": "Idea: shared notes for a family's caregivers.",
+   "k": "fun"
+  },
+  "caregivers.help": {
+   "t": "caregivers.help",
+   "p": "Idea: checklists and guides.",
+   "k": "fun"
+  },
+  "carenotes.help": {
+   "t": "carenotes.help",
+   "p": "Idea: a shared, simple care notebook.",
+   "k": "fun"
+  },
+  "celebrationoflife.help": {
+   "t": "celebrationoflife.help",
+   "p": "Idea: helps draft a tribute.",
+   "k": "fun"
+  },
+  "cheapdate.live": {
+   "t": "cheapdate.live",
+   "p": "Cheap, fun date ideas near you.",
+   "k": "fun"
+  },
+  "cheaperthan.coffee": {
+   "t": "cheaperthan.coffee",
+   "p": "Things that cost less than a cup of coffee.",
+   "k": "fun"
+  },
+  "christmas2026.app": {
+   "t": "christmas2026.app",
+   "p": "A Christmas 2026 countdown and gift planner.",
+   "k": "fun"
+  },
+  "churchfamily.help": {
+   "t": "churchfamily.help",
+   "p": "Idea: free templates for church groups.",
+   "k": "fun"
+  },
+  "claudebomb.ai": {
+   "t": "claudebomb.ai",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.app": {
+   "t": "claudebomb.app",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.art": {
+   "t": "claudebomb.art",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.com": {
+   "t": "claudebomb.com",
+   "p": "A free prompt library.",
+   "k": "fun"
+  },
+  "claudebomb.life": {
+   "t": "claudebomb.life",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.net": {
+   "t": "claudebomb.net",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.online": {
+   "t": "claudebomb.online",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.org": {
+   "t": "claudebomb.org",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.pro": {
+   "t": "claudebomb.pro",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.shop": {
+   "t": "claudebomb.shop",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.space": {
+   "t": "claudebomb.space",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.store": {
+   "t": "claudebomb.store",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "claudebomb.xyz": {
+   "t": "claudebomb.xyz",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "clipeditor.pro": {
+   "t": "clipeditor.pro",
+   "p": "Quick video clip editing.",
+   "k": "fun"
+  },
+  "coffeeaddict.pro": {
+   "t": "coffeeaddict.pro",
+   "p": "For coffee addicts: brews, gear and jokes.",
+   "k": "fun"
+  },
+  "comfortai.help": {
+   "t": "comfortai.help",
+   "p": "Idea: short calming exercises.",
+   "k": "fun"
+  },
+  "complainer.pro": {
+   "t": "complainer.pro",
+   "p": "A safe place to complain, then feel better.",
+   "k": "fun"
+  },
+  "connectivetissue.pro": {
+   "t": "connectivetissue.pro",
+   "p": "Connective tissue (often called fascia), explained.",
+   "k": "fun"
+  },
+  "couchadvice.com": {
+   "t": "couchadvice.com",
+   "p": "Advice from the couch: honest, funny, free.",
+   "k": "fun"
+  },
+  "couchadvice.pro": {
+   "t": "couchadvice.pro",
+   "p": "Points to couchadvice.com.",
+   "k": "fun"
+  },
+  "couchadvice.xyz": {
+   "t": "couchadvice.xyz",
+   "p": "Points to couchadvice.com.",
+   "k": "fun"
+  },
+  "couchpotato.pro": {
+   "t": "couchpotato.pro",
+   "p": "For proud couch potatoes.",
+   "k": "fun"
+  },
+  "coursecreator.pro": {
+   "t": "coursecreator.pro",
+   "p": "Build an online course with AI help.",
+   "k": "fun"
+  },
+  "cozyai.help": {
+   "t": "cozyai.help",
+   "p": "Idea: free printable first-week guides to using AI without stress.",
+   "k": "fun"
+  },
+  "dadjoke.pro": {
+   "t": "dadjoke.pro",
+   "p": "A collection of dad jokes. A public address has not been confirmed.",
+   "k": "fun"
+  },
+  "dadlife.pro": {
+   "t": "dadlife.pro",
+   "p": "Tips and laughs for dads.",
+   "k": "fun"
+  },
+  "dailydevotional.help": {
+   "t": "dailydevotional.help",
+   "p": "Idea: free daily reflection delivered by email and RSS.",
+   "k": "fun"
+  },
+  "dashboarddesigner.pro": {
+   "t": "dashboarddesigner.pro",
+   "p": "Design your own AI dashboard.",
+   "k": "fun"
+  },
+  "digitalartist.pro": {
+   "t": "digitalartist.pro",
+   "p": "A home for digital artists.",
+   "k": "fun"
+  },
+  "doctornotes.help": {
+   "t": "doctornotes.help",
+   "p": "Idea: free tool turning symptoms into a question list for appointments.",
+   "k": "fun"
+  },
+  "dogtrainer.pro": {
+   "t": "dogtrainer.pro",
+   "p": "Dog training help and trainer finder.",
+   "k": "fun"
+  },
+  "doomscroll.pro": {
+   "t": "doomscroll.pro",
+   "p": "Points to doomscroll.monster.",
+   "k": "fun"
+  },
+  "downsizing.help": {
+   "t": "downsizing.help",
+   "p": "Idea: step-by-step guide with AI helper deciding what to keep.",
+   "k": "fun"
+  },
+  "easyai.help": {
+   "t": "easyai.help",
+   "p": "Idea: free step-by-step first lessons.",
+   "k": "fun"
+  },
+  "elderhelp.help": {
+   "t": "elderhelp.help",
+   "p": "Idea: free resource hub on common elder concerns.",
+   "k": "fun"
+  },
+  "eldersai.help": {
+   "t": "eldersai.help",
+   "p": "Idea: free large-print guide.",
+   "k": "fun"
+  },
+  "elevatehumanity.life": {
+   "t": "elevatehumanity.life",
+   "p": "Our mission, elevating humanity, in one place.",
+   "k": "fun"
+  },
+  "elevatehumanity.uk": {
+   "t": "elevatehumanity.uk",
+   "p": "Points to elevatehumanity.life.",
+   "k": "fun"
+  },
+  "elevatehumanity.us": {
+   "t": "elevatehumanity.us",
+   "p": "Points to elevatehumanity.life.",
+   "k": "fun"
+  },
+  "elevatinghumanity.world": {
+   "t": "elevatinghumanity.world",
+   "p": "Points to elevatehumanity.life.",
+   "k": "fun"
+  },
+  "eli5.college": {
+   "t": "eli5.college",
+   "p": "College subjects, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.consulting": {
+   "t": "eli5.consulting",
+   "p": "Consulting jargon, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.dating": {
+   "t": "eli5.dating",
+   "p": "Dating, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.design": {
+   "t": "eli5.design",
+   "p": "Design ideas, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.diy": {
+   "t": "eli5.diy",
+   "p": "DIY projects, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.fitness": {
+   "t": "eli5.fitness",
+   "p": "Fitness, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.living": {
+   "t": "eli5.living",
+   "p": "Everyday living, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.lol": {
+   "t": "eli5.lol",
+   "p": "Funny things, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.online": {
+   "t": "eli5.online",
+   "p": "Anything online, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.pics": {
+   "t": "eli5.pics",
+   "p": "Explained like you're five, with pictures.",
+   "k": "fun"
+  },
+  "eli5.pro": {
+   "t": "eli5.pro",
+   "p": "Pro topics, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.science": {
+   "t": "eli5.science",
+   "p": "Science, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.tips": {
+   "t": "eli5.tips",
+   "p": "Quick tips, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.website": {
+   "t": "eli5.website",
+   "p": "Websites, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.world": {
+   "t": "eli5.world",
+   "p": "The world, explained like you're five.",
+   "k": "fun"
+  },
+  "eli5.wtf": {
+   "t": "eli5.wtf",
+   "p": "The confusing stuff, explained like you're five.",
+   "k": "fun"
+  },
+  "endgame.life": {
+   "t": "endgame.life",
+   "p": "The vision, after both dashboards.",
+   "k": "fun"
+  },
+  "endoflifeplan.help": {
+   "t": "endoflifeplan.help",
+   "p": "Idea: free checklist covering wishes, documents and conversations.",
+   "k": "fun"
+  },
+  "ethicalhacker.pro": {
+   "t": "ethicalhacker.pro",
+   "p": "Learn ethical hacking, safely and legally.",
+   "k": "fun"
+  },
+  "excelwizard.pro": {
+   "t": "excelwizard.pro",
+   "p": "Spreadsheet tricks from Excel wizards.",
+   "k": "fun"
+  },
+  "excusegenerator.pro": {
+   "t": "excusegenerator.pro",
+   "p": "Turn on the microphone, talk about your situation and what you want to accomplish, and we'll figure out an excuse for you. A silly excuse generator, and a serious one for when you actually need an excuse. Thumbs up, thumbs down, and contribute your own.",
+   "k": "fun"
+  },
+  "excusemaker.pro": {
+   "t": "excusemaker.pro",
+   "p": "Points to excusegenerator.pro.",
+   "k": "fun"
+  },
+  "excuses.pro": {
+   "t": "excuses.pro",
+   "p": "A collection of excuses.",
+   "k": "fun"
+  },
+  "familyalbum.help": {
+   "t": "familyalbum.help",
+   "p": "Idea: free AI helper sorting and captioning photos.",
+   "k": "fun"
+  },
+  "familycall.help": {
+   "t": "familycall.help",
+   "p": "Idea: free step-by-step video call tutorials.",
+   "k": "fun"
+  },
+  "familychat.help": {
+   "t": "familychat.help",
+   "p": "Idea: free guide to family group chats.",
+   "k": "fun"
+  },
+  "familyhistory.help": {
+   "t": "familyhistory.help",
+   "p": "Idea: free interview guide and chat helper.",
+   "k": "fun"
+  },
+  "familyrecipes.help": {
+   "t": "familyrecipes.help",
+   "p": "Idea: free chat that digitises handwritten recipes.",
+   "k": "fun"
+  },
+  "familystories.help": {
+   "t": "familystories.help",
+   "p": "Idea: free weekly prompt list.",
+   "k": "fun"
+  },
+  "familytableai.help": {
+   "t": "familytableai.help",
+   "p": "Idea: free dinner conversation starters.",
+   "k": "fun"
+  },
+  "fasciacoach.pro": {
+   "t": "fasciacoach.pro",
+   "p": "Coaching for healthy connective tissue (often called fascia).",
+   "k": "fun"
+  },
+  "finalwishes.help": {
+   "t": "finalwishes.help",
+   "p": "Idea: free guided prompts for writing down your wishes.",
+   "k": "fun"
+  },
+  "firststepai.help": {
+   "t": "firststepai.help",
+   "p": "Idea: free guided first prompts.",
+   "k": "fun"
+  },
+  "firststepsai.help": {
+   "t": "firststepsai.help",
+   "p": "Idea: free guided first prompts.",
+   "k": "fun"
+  },
+  "fixedincome.help": {
+   "t": "fixedincome.help",
+   "p": "Idea: free budgeting tips for seniors.",
+   "k": "fun"
+  },
+  "fraudcheck.help": {
+   "t": "fraudcheck.help",
+   "p": "Idea: free AI that checks suspicious messages.",
+   "k": "fun"
+  },
+  "freeforever.pro": {
+   "t": "freeforever.pro",
+   "p": "Our promise: free forever.",
+   "k": "fun"
+  },
+  "friendlyai.help": {
+   "t": "friendlyai.help",
+   "p": "Idea: a free first tutorial on AI.",
+   "k": "fun"
+  },
+  "frontporchai.help": {
+   "t": "frontporchai.help",
+   "p": "Idea: free storytelling prompts.",
+   "k": "fun"
+  },
+  "funsies.fun": {
+   "t": "funsies.fun",
+   "p": "Toys and games, made for joy.",
+   "k": "fun"
+  },
+  "gentleai.help": {
+   "t": "gentleai.help",
+   "p": "Idea: free large-print guide.",
+   "k": "fun"
+  },
+  "gentleai.pro": {
+   "t": "gentleai.pro",
+   "p": "Gentle AI help, pro version.",
+   "k": "fun"
+  },
+  "goldenhelper.help": {
+   "t": "goldenhelper.help",
+   "p": "Idea: a free hub of helpers.",
+   "k": "fun"
+  },
+  "goldensingles.help": {
+   "t": "goldensingles.help",
+   "p": "Idea: free tips for seniors online.",
+   "k": "fun"
+  },
+  "goldenyearsai.help": {
+   "t": "goldenyearsai.help",
+   "p": "Idea: free large-print primers.",
+   "k": "fun"
+  },
+  "goodbyeletters.help": {
+   "t": "goodbyeletters.help",
+   "p": "Idea: free guided letter prompts.",
+   "k": "fun"
+  },
+  "goodestboy.dog": {
+   "t": "goodestboy.dog",
+   "p": "For the goodest boys (and girls).",
+   "k": "fun"
+  },
+  "gramps.help": {
+   "t": "gramps.help",
+   "p": "Idea: free tech guides for grandpas.",
+   "k": "fun"
+  },
+  "gramps.life": {
+   "t": "gramps.life",
+   "p": "Idea: free storytelling prompts.",
+   "k": "fun"
+  },
+  "grandkids.life": {
+   "t": "grandkids.life",
+   "p": "Idea: free grandparent activity ideas.",
+   "k": "fun"
+  },
+  "grandkids.tech": {
+   "t": "grandkids.tech",
+   "p": "Grandkids teach grandparents tech.",
+   "k": "fun"
+  },
+  "grandmas.life": {
+   "t": "grandmas.life",
+   "p": "Idea: free story hub.",
+   "k": "fun"
+  },
+  "grandpa.pro": {
+   "t": "grandpa.pro",
+   "p": "For pro grandpas.",
+   "k": "fun"
+  },
+  "grandpajokes.pro": {
+   "t": "grandpajokes.pro",
+   "p": "Grandpa jokes, worse than dad jokes.",
+   "k": "fun"
+  },
+  "grillsergeant.pro": {
+   "t": "grillsergeant.pro",
+   "p": "Grilling tips from the grill sergeant.",
+   "k": "fun"
+  },
+  "growoldwithai.com": {
+   "t": "growoldwithai.com",
+   "p": "Grow old with AI as a helper, not a replacement.",
+   "k": "fun"
+  },
+  "hallucinate.pro": {
+   "t": "hallucinate.pro",
+   "p": "For pros at making things up: spot AI hallucinations and laugh at the best ones.",
+   "k": "fun"
+  },
+  "hallucination.pro": {
+   "t": "hallucination.pro",
+   "p": "A field guide to AI hallucinations: what they are and how to catch them.",
+   "k": "fun"
+  },
+  "hallucinations.pro": {
+   "t": "hallucinations.pro",
+   "p": "A gallery of the funniest AI hallucinations, collected and checked.",
+   "k": "fun"
+  },
+  "humanity.baby": {
+   "t": "humanity.baby",
+   "p": "Humanity's newest members.",
+   "k": "fun"
+  },
+  "humanity.beauty": {
+   "t": "humanity.beauty",
+   "p": "The beauty in humanity.",
+   "k": "fun"
+  },
+  "humanity.careers": {
+   "t": "humanity.careers",
+   "p": "Learn and fix the job search, together: a free place where candidates, recruiters, hiring managers, and business owners learn how hiring works.",
+   "k": "fun"
+  },
+  "humanity.doctor": {
+   "t": "humanity.doctor",
+   "p": "Health for all of humanity.",
+   "k": "fun"
+  },
+  "humanity.dog": {
+   "t": "humanity.dog",
+   "p": "Humanity's best friend.",
+   "k": "fun"
+  },
+  "humanity.feedback": {
+   "t": "humanity.feedback",
+   "p": "Feedback for all of humanity.",
+   "k": "fun"
+  },
+  "humanity.gifts": {
+   "t": "humanity.gifts",
+   "p": "Gifts that do good.",
+   "k": "fun"
+  },
+  "humanity.hair": {
+   "t": "humanity.hair",
+   "p": "Hair for all of humanity.",
+   "k": "fun"
+  },
+  "humanity.rest": {
+   "t": "humanity.rest",
+   "p": "Rest for all of humanity.",
+   "k": "fun"
+  },
+  "humanity.support": {
+   "t": "humanity.support",
+   "p": "Support for all of humanity.",
+   "k": "fun"
+  },
+  "idealbody.pro": {
+   "t": "idealbody.pro",
+   "p": "Your ideal body, defined by you.",
+   "k": "fun"
+  },
+  "ilovedogs.app": {
+   "t": "ilovedogs.app",
+   "p": "An app for people who love dogs.",
+   "k": "fun"
+  },
+  "ilovedogs.pet": {
+   "t": "ilovedogs.pet",
+   "p": "For people who love dogs and pets.",
+   "k": "fun"
+  },
+  "indiehacker.pro": {
+   "t": "indiehacker.pro",
+   "p": "Tools for indie hackers.",
+   "k": "fun"
+  },
+  "internetexpert.pro": {
+   "t": "internetexpert.pro",
+   "p": "For self-made internet experts.",
+   "k": "fun"
+  },
+  "itworkedonmymachine.pro": {
+   "t": "itworkedonmymachine.pro",
+   "p": "For every coder who said it worked on my machine.",
+   "k": "fun"
+  },
+  "kindapro.pro": {
+   "t": "kindapro.pro",
+   "p": "For people who are kinda pros.",
+   "k": "fun"
+  },
+  "landingpagepro.pro": {
+   "t": "landingpagepro.pro",
+   "p": "Landing pages that work.",
+   "k": "fun"
+  },
+  "laughsmith.pro": {
+   "t": "laughsmith.pro",
+   "p": "A smith of laughs.",
+   "k": "fun"
+  },
+  "linkedinwriter.pro": {
+   "t": "linkedinwriter.pro",
+   "p": "Better LinkedIn posts.",
+   "k": "fun"
+  },
+  "llmwhisperer.pro": {
+   "t": "llmwhisperer.pro",
+   "p": "Tips for whispering to large language models.",
+   "k": "fun"
+  },
+  "maincharacter.pro": {
+   "t": "maincharacter.pro",
+   "p": "Live like the main character.",
+   "k": "fun"
+  },
+  "mansbestfriend.dog": {
+   "t": "mansbestfriend.dog",
+   "p": "Man's best friend.",
+   "k": "fun"
+  },
+  "medicalcannabis.care": {
+   "t": "medicalcannabis.care",
+   "p": "Plain facts about medical cannabis, where legal.",
+   "k": "fun"
+  },
+  "memelord.pro": {
+   "t": "memelord.pro",
+   "p": "For memelords.",
+   "k": "fun"
+  },
+  "mobilitycoach.pro": {
+   "t": "mobilitycoach.pro",
+   "p": "Mobility coaching.",
+   "k": "fun"
+  },
+  "modeltrainer.pro": {
+   "t": "modeltrainer.pro",
+   "p": "Learn to train AI models.",
+   "k": "fun"
+  },
+  "momlife.pro": {
+   "t": "momlife.pro",
+   "p": "Tips and laughs for moms.",
+   "k": "fun"
+  },
+  "movementcoach.pro": {
+   "t": "movementcoach.pro",
+   "p": "Movement coaching.",
+   "k": "fun"
+  },
+  "multitasker.pro": {
+   "t": "multitasker.pro",
+   "p": "For proud multitaskers.",
+   "k": "fun"
+  },
+  "mygrandma.life": {
+   "t": "mygrandma.life",
+   "p": "Idea: free gentle AI companion explaining tech to seniors.",
+   "k": "fun"
+  },
+  "newsletterwriter.pro": {
+   "t": "newsletterwriter.pro",
+   "p": "Better newsletters.",
+   "k": "fun"
+  },
+  "notapro.pro": {
+   "t": "notapro.pro",
+   "p": "For people who are not pros.",
+   "k": "fun"
+  },
+  "onepersonstartup.pro": {
+   "t": "onepersonstartup.pro",
+   "p": "Run a one-person startup with AI.",
+   "k": "fun"
+  },
+  "overthinker.pro": {
+   "t": "overthinker.pro",
+   "p": "For overthinkers.",
+   "k": "fun"
+  },
+  "personaldash.life": {
+   "t": "personaldash.life",
+   "p": "A personal AI dashboard in development.",
+   "k": "fun"
+  },
+  "personaldash.pro": {
+   "t": "personaldash.pro",
+   "p": "Points to personaldash.life.",
+   "k": "fun"
+  },
+  "pitchcoach.pro": {
+   "t": "pitchcoach.pro",
+   "p": "Pitch coaching.",
+   "k": "fun"
+  },
+  "pixelpusher.pro": {
+   "t": "pixelpusher.pro",
+   "p": "For pixel pushers.",
+   "k": "fun"
+  },
+  "posturecoach.pro": {
+   "t": "posturecoach.pro",
+   "p": "Posture coaching.",
+   "k": "fun"
+  },
+  "prankster.pro": {
+   "t": "prankster.pro",
+   "p": "Harmless pranks.",
+   "k": "fun"
+  },
+  "prettymuchpro.pro": {
+   "t": "prettymuchpro.pro",
+   "p": "For people who are pretty much pros.",
+   "k": "fun"
+  },
+  "procrastinate.pro": {
+   "t": "procrastinate.pro",
+   "p": "A lighthearted project about procrastination.",
+   "k": "fun"
+  },
+  "professionalgrandma.pro": {
+   "t": "professionalgrandma.pro",
+   "p": "For professional grandmas.",
+   "k": "fun"
+  },
+  "professionaloverthinker.pro": {
+   "t": "professionaloverthinker.pro",
+   "p": "For professional overthinkers.",
+   "k": "fun"
+  },
+  "promptartist.pro": {
+   "t": "promptartist.pro",
+   "p": "Prompt artistry.",
+   "k": "fun"
+  },
+  "promptbomb.pro": {
+   "t": "promptbomb.pro",
+   "p": "Points to claudebomb.com.",
+   "k": "fun"
+  },
+  "promptdesigner.pro": {
+   "t": "promptdesigner.pro",
+   "p": "Prompt design.",
+   "k": "fun"
+  },
+  "promptsmith.pro": {
+   "t": "promptsmith.pro",
+   "p": "Prompt smithing.",
+   "k": "fun"
+  },
+  "promptwhisperer.pro": {
+   "t": "promptwhisperer.pro",
+   "p": "Prompt whispering.",
+   "k": "fun"
+  },
+  "promptwizard.pro": {
+   "t": "promptwizard.pro",
+   "p": "Prompt wizardry.",
+   "k": "fun"
+  },
+  "punmaster.pro": {
+   "t": "punmaster.pro",
+   "p": "Puns, mastered.",
+   "k": "fun"
+  },
+  "punslinger.pro": {
+   "t": "punslinger.pro",
+   "p": "The fastest puns in the west.",
+   "k": "fun"
+  },
+  "ragequitter.pro": {
+   "t": "ragequitter.pro",
+   "p": "For rage quitters.",
+   "k": "fun"
+  },
+  "reactionapp.life": {
+   "t": "reactionapp.life",
+   "p": "Record and share your reactions.",
+   "k": "fun"
+  },
+  "reallyamateur.pro": {
+   "t": "reallyamateur.pro",
+   "p": "For proud amateurs.",
+   "k": "fun"
+  },
+  "remotecontrol.pro": {
+   "t": "remotecontrol.pro",
+   "p": "Remote work tips.",
+   "k": "fun"
+  },
+  "replyall.pro": {
+   "t": "replyall.pro",
+   "p": "For people who hit reply all.",
+   "k": "fun"
+  },
+  "retiredpro.pro": {
+   "t": "retiredpro.pro",
+   "p": "For retired pros.",
+   "k": "fun"
+  },
+  "screenaddict.pro": {
+   "t": "screenaddict.pro",
+   "p": "For screen addicts.",
+   "k": "fun"
+  },
+  "selfproclaimed.pro": {
+   "t": "selfproclaimed.pro",
+   "p": "For self-proclaimed pros.",
+   "k": "fun"
+  },
+  "semipro.pro": {
+   "t": "semipro.pro",
+   "p": "For semi-pros.",
+   "k": "fun"
+  },
+  "shortseditor.pro": {
+   "t": "shortseditor.pro",
+   "p": "Shorts editing.",
+   "k": "fun"
+  },
+  "sidecharacter.pro": {
+   "t": "sidecharacter.pro",
+   "p": "For proud side characters.",
+   "k": "fun"
+  },
+  "silvertongue.pro": {
+   "t": "silvertongue.pro",
+   "p": "For silver tongues.",
+   "k": "fun"
+  },
+  "sortapro.pro": {
+   "t": "sortapro.pro",
+   "p": "For people who are sorta pros.",
+   "k": "fun"
+  },
+  "stretchcoach.pro": {
+   "t": "stretchcoach.pro",
+   "p": "Stretch coaching.",
+   "k": "fun"
+  },
+  "techwhisperer.pro": {
+   "t": "techwhisperer.pro",
+   "p": "Tech whispering.",
+   "k": "fun"
+  },
+  "thefinalcountdown.app": {
+   "t": "thefinalcountdown.app",
+   "p": "A countdown app for any big day.",
+   "k": "fun"
+  },
+  "thefinalcountdown.live": {
+   "t": "thefinalcountdown.live",
+   "p": "Points to thefinalcountdown.app.",
+   "k": "fun"
+  },
+  "thumbnailartist.pro": {
+   "t": "thumbnailartist.pro",
+   "p": "Better thumbnails.",
+   "k": "fun"
+  },
+  "timehacker.pro": {
+   "t": "timehacker.pro",
+   "p": "Time hacks.",
+   "k": "fun"
+  },
+  "tokenburner.pro": {
+   "t": "tokenburner.pro",
+   "p": "For people who burn AI tokens.",
+   "k": "fun"
+  },
+  "totalamateur.pro": {
+   "t": "totalamateur.pro",
+   "p": "For total amateurs.",
+   "k": "fun"
+  },
+  "vibeengineer.pro": {
+   "t": "vibeengineer.pro",
+   "p": "For vibe engineers.",
+   "k": "fun"
+  },
+  "voiceactor.pro": {
+   "t": "voiceactor.pro",
+   "p": "Voice acting tips.",
+   "k": "fun"
+  },
+  "whine.pro": {
+   "t": "whine.pro",
+   "p": "For pro whiners.",
+   "k": "fun"
+  },
+  "wholebody.pro": {
+   "t": "wholebody.pro",
+   "p": "The whole body, as one system.",
+   "k": "fun"
+  },
+  "workdash.app": {
+   "t": "workdash.app",
+   "p": "Points to workdash.life.",
+   "k": "fun"
+  },
+  "workdash.life": {
+   "t": "workdash.life",
+   "p": "A work dashboard in development.",
+   "k": "fun"
+  },
+  "workflowwizard.pro": {
+   "t": "workflowwizard.pro",
+   "p": "Workflow wizardry.",
+   "k": "fun"
+  },
+  "worrier.pro": {
+   "t": "worrier.pro",
+   "p": "For worriers.",
+   "k": "fun"
+  },
+  "youraidash.online": {
+   "t": "youraidash.online",
+   "p": "Points to personaldash.life.",
+   "k": "fun"
+  },
+  "compensation.best": {
+   "t": "compensation.best",
+   "p": "Free resources and worksheets for evaluating and negotiating job offers.",
+   "k": "fun"
+  },
+  "compensation.monster": {
+   "t": "compensation.monster",
+   "p": "Free practice scripts and tools for compensation conversations.",
+   "k": "fun"
+  },
+  "globaleconomy.pro": {
+   "t": "globaleconomy.pro",
+   "p": "A proposed workspace for testing ideas about economic policy.",
+   "k": "fun"
+  },
+  "globalwelfare.pro": {
+   "t": "globalwelfare.pro",
+   "p": "A proposed workspace for testing ideas about improving welfare.",
+   "k": "fun"
+  },
+  "neverendingstory.dad": {
+   "t": "neverendingstory.dad",
+   "p": "A fictional family journal from a father’s point of view.",
+   "k": "fun"
+  },
+  "neverendingstory.dog": {
+   "t": "neverendingstory.dog",
+   "p": "A fictional journal from the family dog’s point of view.",
+   "k": "fun"
+  },
+  "neverendingstory.fun": {
+   "t": "neverendingstory.fun",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "neverendingstory.life": {
+   "t": "neverendingstory.life",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "neverendingstory.live": {
+   "t": "neverendingstory.live",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "neverendingstory.lol": {
+   "t": "neverendingstory.lol",
+   "p": "A comedy journal about small, fictional moments.",
+   "k": "fun"
+  },
+  "neverendingstory.mom": {
+   "t": "neverendingstory.mom",
+   "p": "A fictional family journal from a mother’s point of view.",
+   "k": "fun"
+  },
+  "neverendingstory.monster": {
+   "t": "neverendingstory.monster",
+   "p": "A fictional diary about a monster trying to do a little good.",
+   "k": "fun"
+  },
+  "neverendingstory.quest": {
+   "t": "neverendingstory.quest",
+   "p": "A fictional adventure journal, told one quest at a time.",
+   "k": "fun"
+  },
+  "neverendingstory.world": {
+   "t": "neverendingstory.world",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "neverendingstory.xyz": {
+   "t": "neverendingstory.xyz",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "storyneverends.com": {
+   "t": "storyneverends.com",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "theneverendingstory.dad": {
+   "t": "theneverendingstory.dad",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "theneverendingstory.live": {
+   "t": "theneverendingstory.live",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "theneverendingstory.me": {
+   "t": "theneverendingstory.me",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "theneverendingstory.mom": {
+   "t": "theneverendingstory.mom",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "theneverendingstory.world": {
+   "t": "theneverendingstory.world",
+   "p": "Story-related domain; no launch announced.",
+   "k": "fun"
+  },
+  "vibecode.kids": {
+   "t": "vibecode.kids",
+   "p": "Teach kids how to vibe code, for free.",
+   "k": "fun"
+  },
+  "honeybadger.design": {
+   "t": "honeybadger.design",
+   "p": "Held for a possible design studio.",
+   "k": "fun"
+  },
+  "couchhuddle.com": {
+   "t": "couchhuddle.com",
+   "p": "A dashboard for anyone watching an NFL game: pick your favorite teams and follow along. For people who watch every week, and for people who do not watch football yet and want a way in.",
+   "k": "fun"
   }
  },
  "kinds": {
