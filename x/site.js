@@ -21,13 +21,8 @@
 (function(){
   var d=document,b=d.body; if(!b) return;
   var host=location.hostname.replace(/^www\./,'');
-  if(!d.querySelector('[data-elv8-cap]') && b.textContent.indexOf('owned by the person who owns this website')<0){
-    var c=d.createElement('div'); c.className='elv8-cap'; c.setAttribute('data-elv8-cap',''); c.setAttribute('role','note');
-    c.style.cssText="font:13px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;text-align:center;padding:6px 12px;background:#fffdf8;color:#4a4760;border-bottom:1px solid #e8e3d6;position:relative;z-index:30";
-    c.appendChild(d.createTextNode('This website is owned by the person who owns this website. '));
-    var a=d.createElement('a'); a.href='https://elevat.ing/'; a.textContent='elevat.ing'; a.style.cssText='color:inherit;font-weight:700'; c.appendChild(a);
-    var sk=d.querySelector('a.skip'); if(sk&&sk.parentNode===b) b.insertBefore(c,sk.nextSibling); else b.insertBefore(c,b.firstChild);
-  }
+  /* Leo, recording 2026-11-28T1138: "on all websites, take off this banner". The ownership caption is no longer added. */
+
   var w=d.querySelector('.f-d2'), p=w&&w.parentNode;
   if(p&&p.tagName==='P'){
     p.textContent='';
