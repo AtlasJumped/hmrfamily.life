@@ -36,19 +36,20 @@
 /* Fennsmash placeholder: sites in sites.json "game" are not ready yet, so instead of an idea page they say so and offer the Fennsmash game.
    One shared build. To bring a site back to its idea page, remove its name from "game" in sites.json. */
 (function(){
-  var S=window.HMRSITE, d=document; if(!S||!S.db||!(S.db.game||[]).length) return;
-  if(S.db.game.indexOf(S.host)<0) return;
+  /* Leo, Dec 5 2026 17:26: only ilovedogs.dog, elevat.ing, universemodel.ai, and humanity.careers are live. Every other site that loads this file shows the placeholder, whether or not it is in the "game" list. */
+  var S=window.HMRSITE, d=document; if(!S||!S.db) return;
+  if({'ilovedogs.dog':1,'elevat.ing':1,'universemodel.ai':1,'humanity.careers':1}[S.host]) return;
   var GAME='https://claudebomb.com/smash/', t=S.s.t;
   var main=d.getElementById('main'); if(!main) return;
   function el(tag,cls,txt){var e=d.createElement(tag); if(cls) e.className=cls; if(txt!=null) e.textContent=txt; return e;}
   d.documentElement.classList.add('fs-mode');
-  d.title=t+': being built | '+S.host;
-  var tag=d.querySelector('.hero .tag'); if(tag) tag.textContent='Being built';
+  d.title=t+': coming in early 2027 | '+S.host;
+  var tag=d.querySelector('.hero .tag'); if(tag) tag.textContent='Coming in early 2027';
   var who=[].slice.call(main.querySelectorAll('.idea')).pop();
   var sec=el('section','wrap');
   var a=el('div','idea fs-intro');
-  a.appendChild(el('h2',null,'We are building this site'));
-  a.appendChild(el('p',null,t+' is not ready yet. Rather than leave you an empty page, here is a game to play while we work on it.'));
+  a.appendChild(el('h2',null,'This site is not finished yet'));
+  a.appendChild(el('p',null,'We are a very small team, and we are not done with our mission. We are working to have our websites done by early 2027. Until then, here is a game to play.'));
   sec.appendChild(a);
   var g=el('div','idea fs-game');
   g.appendChild(el('h2',null,'Play Fennsmash'));
