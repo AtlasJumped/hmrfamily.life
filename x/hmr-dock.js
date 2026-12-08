@@ -3748,3 +3748,15 @@
   function start() { check(); [400, 1500, 4000].forEach(function (t) { setTimeout(check, t); }); }
   if (doc.readyState === 'complete') start(); else addEventListener('load', start);
 })();
+
+/* All sites (2026-12-07, Leo): a clean, plain microphone button instead of the rainbow one. */
+(function () {
+  var css = 'html body .hmr-dock>#hmr-speak,html body #hmr-speak,html body .hmr-tmic,html body .hmr-fmic{background:#fff!important;color:#0f172a!important;border:1.5px solid #cbd5e1!important;box-shadow:0 2px 10px rgba(15,23,42,.14)!important;text-shadow:none!important}' +
+    'html body #hmr-speak svg,html body .hmr-tmic svg,html body .hmr-fmic svg{stroke:#0f172a!important;filter:none!important}' +
+    'html body #hmr-speak:hover,html body .hmr-tmic:hover,html body .hmr-fmic:hover{background:#f8fafc!important;border-color:#94a3b8!important}' +
+    'html body .hmr-mic,html body .hmr-dx .hmr-mic,html body .hmr-spk .hmr-mic{background:#fff!important;color:#0f172a!important;border:1.5px solid #cbd5e1!important;box-shadow:0 2px 10px rgba(15,23,42,.12)!important}' +
+    'html body .hmr-mic.rec,html body .hmr-spk .hmr-mic.rec,html body #hmr-speak.rec,html body .hmr-tmic.rec,html body .hmr-fmic.rec{background:#dc2626!important;color:#fff!important;border-color:#dc2626!important}' +
+    'html body .hmr-mic.rec svg,html body #hmr-speak.rec svg{stroke:#fff!important}';
+  function add() { if (document.getElementById('hmr-clean-mic')) return; var s = document.createElement('style'); s.id = 'hmr-clean-mic'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
+  if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
+})();

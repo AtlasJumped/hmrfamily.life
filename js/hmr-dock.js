@@ -3749,9 +3749,8 @@
   if (doc.readyState === 'complete') start(); else addEventListener('load', start);
 })();
 
-/* elevat.ing only (2026-12-07): a clean, plain microphone button instead of the rainbow one. */
+/* All sites (2026-12-07, Leo): a clean, plain microphone button instead of the rainbow one. */
 (function () {
-  if (!/(^|\.)elevat\.ing$/.test(location.hostname)) return;
   var css = 'html body .hmr-dock>#hmr-speak,html body #hmr-speak,html body .hmr-tmic,html body .hmr-fmic{background:#fff!important;color:#0f172a!important;border:1.5px solid #cbd5e1!important;box-shadow:0 2px 10px rgba(15,23,42,.14)!important;text-shadow:none!important}' +
     'html body #hmr-speak svg,html body .hmr-tmic svg,html body .hmr-fmic svg{stroke:#0f172a!important;filter:none!important}' +
     'html body #hmr-speak:hover,html body .hmr-tmic:hover,html body .hmr-fmic:hover{background:#f8fafc!important;border-color:#94a3b8!important}' +
