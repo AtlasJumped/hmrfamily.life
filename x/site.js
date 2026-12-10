@@ -1,3 +1,4 @@
+(function(){if(document.querySelector('script[src*="/js/gate"]'))return;var g=document.createElement('script');g.src='https://elevat.ing/js/gate.js';(document.head||document.documentElement).appendChild(g);})(); // the elevat.ing gate on every site
 (function(){
   var host=location.hostname.replace(/^www\./,'');
   var x=new XMLHttpRequest(); x.open('GET','https://hmrfamily.life/x/sites.json',false); try{x.send();}catch(e){}
