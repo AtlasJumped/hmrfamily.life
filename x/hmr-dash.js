@@ -409,7 +409,7 @@
     '.hmrs-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}.hmrs-tabs::-webkit-scrollbar{display:none}',
     '.hmrs-tab{flex:none;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--d-line);background:transparent;font-weight:700;font-size:13.5px;color:var(--d-mut)}',
     '.hmrs-tab[aria-selected="true"]{background:#fff;color:#111;border-color:#fff}',
-    '.hmrs-pane{height:min(34vh,240px);overflow:auto;overscroll-behavior:contain;padding:2px 0 2px}',   // v1.11 (Leo, Dec 5): one fixed size, whatever tab or choice
+    '.hmrs-pane{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain;padding:2px 0 2px}',   // v1.11 (Leo, Dec 5): one fixed size, whatever tab or choice
     '.hmrs-pane[hidden]{display:none}',
     '.hmrs-scroll{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;scrollbar-width:thin}',
     '.hmrs-pal{flex:none;scroll-snap-align:start;width:118px;padding:6px;border-radius:14px;border:2px solid transparent;background:var(--d-tile);text-align:left}',
@@ -533,7 +533,7 @@
   }
   var authWatched = false;
   function watchAuth() { if (authWatched) return; authWatched = true; loadAuth(function (A) { if (A) A.onChange(function () { hdAuth(); }); }); }
-  var TITLES = { welcome: 'Welcome', home: 'Your elevating dashboard', improve: 'Improve this site', funsies: 'Funsies', places: 'Places', settings: 'Your settings', showcase: 'New from our studio', login: 'Log in' };
+  var TITLES = { welcome: 'Welcome', home: 'Dash', improve: 'Improve this site', funsies: 'Funsies', places: 'Places', settings: 'Your settings', showcase: 'New from our studio', login: 'Log in' };
   function show(v) {
     var VIEWS = { welcome: welcome, home: home, improve: improve, funsies: funsies, places: places, settings: settings, showcase: showcase, login: login };
     if (!VIEWS[v] || (v === 'showcase' && !SKIN.media.length)) v = 'home';
@@ -550,7 +550,7 @@
     if (pressed != null) a.setAttribute('aria-pressed', pressed ? 'true' : 'false'); a.addEventListener('click', fn); return a;
   }
   function tile(k, g, label, hint, fn) {
-    var t = btn('hmrd-tile'); var ic = el('span', 'ic ' + g); ic.innerHTML = svg(k); t.appendChild(ic);
+    var t = btn('hmrd-tile'); t.setAttribute('data-t', k); var ic = el('span', 'ic ' + g); ic.innerHTML = svg(k); t.appendChild(ic);
     var w = el('span'); w.appendChild(el('b', '', label)); t.appendChild(w); t.appendChild(el('small', '', hint));
     var ch = el('span', 'chev'); ch.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>'; t.appendChild(ch);
     t.addEventListener('click', fn); return t;
@@ -585,7 +585,7 @@
     b.appendChild(r1);
     sec(b, 'Go deeper');
     var r2 = el('div', 'hmrd-go');
-    r2.appendChild(tile('studio', 'hmrd-g1', T('studio', 'label') || 'UI/UX studio', T('studio', 'hint') || 'Colors, type, comfort and layouts', function () { openStudio('colors'); }));
+    r2.appendChild(tile('studio', 'hmrd-g1', 'Edit this site', 'Try colors, type, comfort, and layouts in your own browser', function () { openStudio('colors'); }));
     r2.appendChild(tile('improve', 'hmrd-g2', T('improve', 'label') || 'Improve this site', T('improve', 'hint') || 'Tell us what works and what does not', function () { show('improve'); }));
     r2.appendChild(tile('funsies', 'hmrd-g3', T('funsies', 'label') || 'Funsies', T('funsies', 'hint') || 'Toys and things to play with', function () { show('funsies'); }));
     r2.appendChild(tile('places', 'hmrd-g4', T('places', 'label') || 'Places', T('places', 'hint') || 'This page and our other sites', function () { show('places'); }));
@@ -688,7 +688,7 @@
     var tx = el('span'); tx.appendChild(el('b', '', 'Show the intro')); tx.appendChild(el('small', '', 'The short welcome at the top of the dashboard')); tx.querySelector('small').style.cssText = 'display:block;color:var(--d-mut);font-size:12.5px';
     sw.appendChild(tx); sw.appendChild(cb); cb.addEventListener('change', function () { if (cb.checked) { lsDel(INTRO_KEY); introHidden = false; } else lsSet(INTRO_KEY, '1'); });
     l.appendChild(sw);
-    l.appendChild(item('studio', 'Open the studio', 'Colors, type, comfort, layouts', function () { openStudio('colors'); }));
+    l.appendChild(item('studio', 'Edit this site', 'Colors, type, comfort, layouts', function () { openStudio('colors'); }));
     l.appendChild(item('x', 'Switch to our look', isDefault() ? 'You are seeing our look, the site as built' : 'Go back to the site as built (only you saw your look)', function () { resetLook(); show('settings'); try { dash._bk.focus({ preventScroll: true }); } catch (e) { } }));
     var ra = item('x', 'Reset everything on this site', 'Clear every choice saved here and start fresh', function () { askReset(); }); ra.setAttribute('data-k', 'reset-all'); l.appendChild(ra);
     var cf = el('div', 'hmrd-confirm'); cf.hidden = true; cf.id = 'hmrd-reset-confirm'; l.appendChild(cf);
@@ -1038,9 +1038,9 @@
   var stTab = 'colors', panes = {}, tabs = {};
   function buildStudio() {
     if (studio) return; build();
-    studio = ui(el('section', 'hmrs')); studio.id = 'hmr-studio'; studio.setAttribute('role', 'dialog'); studio.setAttribute('aria-label', 'UI/UX studio'); studio.hidden = true;
+    studio = ui(el('section', 'hmrs')); studio.id = 'hmr-studio'; studio.setAttribute('role', 'dialog'); studio.setAttribute('aria-label', 'Edit this site'); studio.hidden = true;
     var hd = el('div', 'hmrs-hd'); var bk = btn('hmrd-ib', '', 'Back to the dashboard'); bk.innerHTML = svg('back'); bk.addEventListener('click', function () { closeStudio(false); open(); });
-    var h = el('h2', '', T('studio', 'label') || 'UI/UX studio'); var x = btn('hmrd-ib', '', 'Close the studio'); x.innerHTML = svg('x'); x.addEventListener('click', function () { closeStudio(true); });
+    var h = el('h2', '', 'Edit this site'); var x = btn('hmrd-pill', 'Done', 'Close the site editor'); x.addEventListener('click', function () { closeStudio(true); });
     hd.appendChild(bk); hd.appendChild(h); hd.appendChild(x); studio.appendChild(hd);
     var tb = el('div', 'hmrs-tabs'); tb.setAttribute('role', 'tablist'); tb.setAttribute('aria-label', 'Studio sections'); studio.appendChild(tb);
     [['colors', 'Colors'], ['type', 'Type'], ['comfort', 'Comfort'], ['layouts', 'Layouts'], ['saved', 'Saved']].forEach(function (t) {
@@ -1108,7 +1108,7 @@
   }
   function openStudio(t) {
     buildStudio(); close(false); dock().closeOthers && dock().closeOthers('dash');
-    tab(t || stTab); studio.hidden = false; root.classList.add('hmr-studio-on'); renderAll();
+    tab(t || stTab); studio.hidden = false; root.classList.add('hmr-studio-on'); fitWatch(); fit(); renderAll();
     requestAnimationFrame(function () { studio.classList.add('on'); inset(); try { tabs[stTab].focus({ preventScroll: true }); } catch (e) { } });
   }
   var insRO = null;
@@ -1136,20 +1136,15 @@
   // v1.11 (Leo, Dec 5: the X was cut off by the browser's top bar on a sideways iPad): keep the whole dashboard inside the part of the screen
   //   that is really visible. The visual viewport is what the browser shows between its own bars and the keyboard.
   var fitOn = false;
+  function panelBounds(height, offset, layoutHeight) {
+    return { inset: Math.max(0, Math.round(layoutHeight - height - offset)), dash: Math.max(140, Math.min(570, Math.floor(height - 78))), editor: Math.max(130, Math.min(375, Math.floor(height - 20))) };
+  }
   function fit() {
-    if (!dash || dash.hidden) return;
-    try {
-      var vv = window.visualViewport, top = vv ? vv.offsetTop : 0, H = vv ? vv.height : window.innerHeight, pad = 6;
-      var moved = dash.classList.contains('hmrd-moved');
-      if (!moved) dash.style.maxHeight = '';
-      var r = dash.getBoundingClientRect();
-      if (moved) {
-        var t = Math.max(top + pad, Math.min(r.top, top + H - 60)); if (Math.abs(t - r.top) > 1) dash.style.top = t + 'px';
-        dash.style.maxHeight = Math.max(160, top + H - t - pad) + 'px';
-      } else if (r.top < top + pad) {
-        dash.style.maxHeight = Math.max(160, Math.floor(r.height - (top + pad - r.top))) + 'px';
-      }
-    } catch (e) { }
+    var vv = window.visualViewport, H = vv ? vv.height : window.innerHeight;
+    var b = panelBounds(H, vv ? vv.offsetTop : 0, window.innerHeight);
+    root.style.setProperty('--hmr-visual-bottom', b.inset + 'px');
+    root.style.setProperty('--hmr-dash-fixed-h', b.dash + 'px');
+    root.style.setProperty('--hmr-editor-fixed-h', b.editor + 'px');
   }
   function fitWatch() {
     if (fitOn) return; fitOn = true;
@@ -1177,4 +1172,17 @@
     state: function () { return JSON.parse(JSON.stringify(st)); }, palettes: function () { return allPalettes().slice(); }, look: encodeLook
   };
   window.HMRKit = { skin: SKIN, palettes: allPalettes, applyPalette: function (id) { st.pal = palById(id) ? id : ''; save(); }, onSkin: function (f) { if (SKIN_LOADING) skinCbs.push(f); else f(SKIN); }, skinUrl: SKIN_URL };
+})();
+
+/* v1.12: viewport-bounded, fixed-size Dash and editor; only the current content scrolls. */
+(function () {
+  var s=document.createElement('style'); s.id='hmr-fixed-panels';
+  s.textContent=[
+    'html body .hmrd{height:var(--hmr-dash-fixed-h,min(570px,calc(100dvh - 78px)))!important;max-height:none!important;width:min(500px,calc(100vw - 24px))!important;left:auto!important;right:max(12px,env(safe-area-inset-right))!important;top:auto!important;bottom:calc(max(10px,env(safe-area-inset-bottom)) + 58px + var(--hmr-visual-bottom,0px))!important;border-radius:18px!important;border-bottom:1px solid var(--d-line)!important;transform:translateY(12px);opacity:0}',
+    'html body .hmrd.on{transform:none!important;opacity:1}',
+    'html body .hmrd .hmrd-hd{flex:0 0 auto}html body .hmrd .hmrd-body{flex:1 1 0;min-height:0;overflow:auto}html body .hmrd .hmrd-grab{display:none!important}',
+    'html body .hmrs{display:flex;flex-direction:column;height:var(--hmr-editor-fixed-h,min(375px,calc(100dvh - 20px)))!important;max-height:none!important;left:auto!important;right:max(8px,env(safe-area-inset-right))!important;width:min(760px,calc(100vw - 16px))!important;margin:0!important;bottom:calc(max(6px,env(safe-area-inset-bottom)) + var(--hmr-visual-bottom,0px))!important;border-radius:16px!important;border:1px solid var(--d-line)!important}',
+    'html body .hmrs .hmrs-hd,html body .hmrs .hmrs-tabs{flex:0 0 auto}html body .hmrs .hmrs-pane{flex:1 1 0;min-height:0;overflow:auto}'
+  ].join('');
+  (document.head||document.documentElement).appendChild(s);
 })();

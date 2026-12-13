@@ -1272,7 +1272,7 @@
   function mailParts(p) {
     p = p || {}; var kind = p.kind || 'feedback', msg = String(p.message || '').trim(), details = p.details ? JSON.stringify(p.details) : '';
     var subject = kind === 'speak' ? 'HMR site, Speak here: ' + CFG.site : 'HMR site feedback: ' + CFG.site;
-    var body = msg + '\n\n--\nSite: ' + CFG.site + '\nPage: ' + location.href + '\nKind: ' + kind + (p.email ? '\nReply to: ' + p.email : '') + (details ? '\nDetails: ' + details : '');
+    var body = msg + '\n\n--\nSite: ' + CFG.site + '\nPage: ' + (p.messageOnly ? location.origin + location.pathname : location.href) + '\nKind: ' + kind + (p.email ? '\nReply to: ' + p.email : '') + (details ? '\nDetails: ' + details : '');
     return { subject: subject, kind: kind, msg: msg, details: details, body: body };
   }
   function mailSelf(p, to) {
@@ -1282,7 +1282,7 @@
   }
   function send(p) {
     p = p || {};
-    var m = mailParts(p), fields = { subject: p.subject || m.subject, from_name: 'HMR site', site: CFG.site, page: location.href, kind: m.kind, message: m.body };
+    var m = mailParts(p), fields = { subject: p.subject || m.subject, from_name: 'HMR site', site: CFG.site, page: p.messageOnly ? location.origin + location.pathname : location.href, kind: m.kind, message: m.body };
     if (p.email) { fields.email = p.email; fields.replyto = p.email; }
     if (m.details) fields.details = m.details;
     var key = formKey();
@@ -1291,7 +1291,7 @@
     fields.access_key = key; fields.botcheck = '';
     var ctl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) { } }, 15000);
     return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(fields), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && !(j && j.success === false) }; }, function () { return { ok: r.ok }; }); })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok && (p.requireAck ? !!j && j.success === true : !(j && j.success === false)) }; }, function () { return { ok: r.ok && !p.requireAck }; }); })
       .then(function (res) { clearTimeout(t); if (res.ok) return { ok: true, via: 'web3forms' }; if (p.noMailto) return { ok: false, via: 'none' }; var r1 = mailSelf(p); r1.reason = 'http'; return r1; },
         function () { clearTimeout(t); if (p.noMailto) return { ok: false, via: 'none' }; var r2 = mailSelf(p); r2.reason = 'network'; return r2; });
   }
@@ -1330,22 +1330,22 @@
     function who() { try { var u = window.HMRAuth && window.HMRAuth.user; if (u && u.email) return String(u.email); for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && /^sb-[a-z0-9]+-auth-token$/.test(k)) { var j = JSON.parse(localStorage.getItem(k) || '{}'); if (j && j.user && j.user.email) return String(j.user.email); } } } catch (e) { } return ''; }
     function simpleShow() {
       if (!o.simple) return; var inn = loggedIn();
-      b1.hidden = !inn; b1.textContent = 'Submit'; b2.hidden = inn; b3.hidden = b4.hidden = inn; two.classList.toggle('one', inn);
+      b1.hidden = !inn; b1.textContent = 'Send from my account'; b2.hidden = false; b3.hidden = b4.hidden = inn; two.classList.toggle('one', false);
     }
     if (o.simple) {
-      w.classList.add('simple'); b3 = el('button', 'hs-btn m', 'Create a login'); b4 = el('button', 'hs-btn m', 'Log in'); b3.type = b4.type = 'button'; two.appendChild(b3); two.appendChild(b4);
-      var toLogin = function () { try { o.text(); } catch (e) { } st.textContent = 'Your words are saved here.'; try { window.HMRDock.openDash('login'); } catch (e) { } };
-      b3.addEventListener('click', toLogin); b4.addEventListener('click', toLogin);
+      w.classList.add('simple'); b3 = el('button', 'hs-btn m', 'Create a login'); b4 = el('button', 'hs-btn m', 'Log in'); b3.type = b4.type = 'button'; b2.textContent = 'Send an anonymous email'; two.appendChild(b4); two.appendChild(b3);
+      var toLogin = function (mode) { return function () { try { o.text(); } catch (e) { } st.textContent = 'Your draft is saved in this browser. Nothing has been sent.'; try { window.HMRDock.openDash(mode); } catch (e) { } }; };
+      b3.addEventListener('click', toLogin('signup')); b4.addEventListener('click', toLogin('login'));
       simpleShow(); setInterval(simpleShow, 1500);
     }
     function go(email) {
       var t = String(o.text() || '').trim();
       if (!t && !o.empty) { st.textContent = 'Add a few words first, or tap the microphone and talk.'; return; }
       st.textContent = 'Sending...'; b1.disabled = b2.disabled = true;
-      var p = { kind: typeof o.kind === 'function' ? o.kind() : o.kind, message: t || o.empty }; if (email) p.email = email; var d = o.details ? o.details() : null; if (d) p.details = d;
+      var p = { kind: typeof o.kind === 'function' ? o.kind() : o.kind, message: t || o.empty }; if (email) p.email = email; if (o.simple) { p.messageOnly = true; p.noMailto = true; p.requireAck = true; } else { var d = o.details ? o.details() : null; if (d) p.details = d; }
       send(p).then(function (r) {
         b1.disabled = b2.disabled = false;
-        if (r.ok) { st.textContent = SENT_LINE; try { if (o.onSent) o.onSent(); } catch (e) { } } else st.textContent = MAIL_LINE;
+        if (r.ok) { st.textContent = SENT_LINE; try { if (o.onSent) o.onSent(); } catch (e) { } } else st.textContent = o.simple ? 'We couldn’t send your message. Your draft is still here; please try again.' : MAIL_LINE;
       });
     }
     b1.addEventListener('click', function () {
@@ -1491,7 +1491,7 @@
   var ARR = function (d) { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '"/></svg>'; };
   var backBtn = mkPill('hmr-nv back', 'hmr-back', 'Go back', ARR('M15 5l-7 7 7 7'));
   var fwdBtn = mkPill('hmr-nv fwd', 'hmr-fwd', 'Go forward', ARR('M9 5l7 7-7 7'));
-  var spBtn = mkPill('hmr-spbtn', 'hmr-speak', 'Do us a big favor. Give us direction.', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>');
+  var spBtn = mkPill('hmr-spbtn', 'hmr-speak', 'Microphone: speak or type feedback', '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>');
   spBtn.title = 'Do us a big favor. Give us direction.'; spBtn.setAttribute('aria-haspopup', 'dialog'); spBtn.setAttribute('aria-expanded', 'false'); spBtn.setAttribute('aria-controls', 'hmr-spk');
   // The Feedback and "I'm lost" pill buttons are no longer in the dock. fbBtn / lostBtn stay as detached stand-ins so the sheet code (and HMRDock.openFeedback / openLost) keeps working.
   var FWDTIP = 'Forward. Our bar has a forward button even on your first visit, because on many sites the next best step is forward.';
@@ -1500,9 +1500,9 @@
   var fbBtn = mkPill('hmr-fbbtn', 'hmr-feedback', 'Feedback', ''), lostBtn = mkPill('hmr-lostbtn', 'hmr-lost', 'I\'m lost', '');
   backBtn.title = 'Back';
   // v6.5: the HMR button opens the HMR family experience dashboard (hmr-dash.js, same folder as this file, loaded on first press)
-  var hmrBtn = mkPill('hmr-hmrbtn', 'hmr-hmr', 'DASH: open your elevating dashboard', '<span class="hmr-hmrt">DASH</span>');
+  var hmrBtn = mkPill('hmr-hmrbtn', 'hmr-hmr', 'Dash', '<span class="hmr-hmrt">DASH</span>');
   hmrBtn.title = 'DASH: your dashboard'; hmrBtn.setAttribute('aria-haspopup', 'dialog'); hmrBtn.setAttribute('aria-expanded', 'false'); hmrBtn.setAttribute('aria-controls', 'hmr-dash');
-  var DASHSRC = (function () { try { var u = new URL((script && script.src) || '', location.href); u.pathname = u.pathname.replace(/[^\/]*$/, 'hmr-dash.js'); u.search = '?v=6.12.3'; u.hash = ''; return u.toString(); } catch (e) { return ''; } })();
+  var DASHSRC = (function () { try { var u = new URL((script && script.src) || '', location.href); u.pathname = u.pathname.replace(/[^\/]*$/, 'hmr-dash.js'); u.search = '?v=6.13.0'; u.hash = ''; return u.toString(); } catch (e) { return ''; } })();
   var dashState = 0, dashWait = [];   // 0 not loaded, 1 loading, 2 ready, 3 failed
   function loadDash(cb) {
     if (window.HMRDash) { dashState = 2; if (cb) cb(); return; }
@@ -1525,7 +1525,7 @@
   if (location.hash === '#login' || /(^#|&)(access_token|error_code)=/.test(location.hash)) loadDash(function () { window.HMRDash.open('login'); });
   try { if (localStorage.getItem('hmr-studio-v1') || /[?&]hmrlook=/.test(location.search)) { if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { loadDash(); }); else loadDash(); } } catch (e) { }
   dock.textContent = '';
-  [backBtn, fzBtn, hmrBtn, spBtn, rxBtn, fwdBtn, again].forEach(function (b) { dock.appendChild(b); });
+  [rxBtn, hmrBtn, spBtn].forEach(function (b) { dock.appendChild(b); });
   function navState() { var off = (history.length < 2); backBtn.classList.toggle('off', off); backBtn.setAttribute('aria-disabled', off ? 'true' : 'false'); fwdBtn.classList.remove('off'); fwdBtn.setAttribute('aria-disabled', 'false'); }   // forward is never greyed out: the browser will not say whether a page is ahead
   // v6.2: a page opened in a new tab keeps its entry referrer for the tab's life, so Back can return there when browser history cannot go back
   var ENTRY_REF = '';
@@ -1875,7 +1875,7 @@
     rw.appendChild(sp.dot); rw.appendChild(sp.tm); rw.appendChild(sp.state); s.appendChild(rw);
     // the explainer, with its own small x ("Don't show again")
     if (lsGet(SPWHY) !== '1') {
-      var why = el('div', 'hs-why2'); why.appendChild(el('p', '', 'We give real value for free, and we hope you will spend a couple of minutes sharing your thoughts. There is a community of cooperation that we believe exists, and so we are creating the platform for it. Two minutes of your talk is worth a lot to us. Tap the part of the page you want to talk about (or press the mic in the box), wait half a second, then begin. Your words appear in the text box, and you can keep scrolling and using the site while you talk.'));
+      var why = el('div', 'hs-why2'); why.appendChild(el('p', '', 'Talk or type. If your browser asks, allow the microphone and start speaking. Your words appear here and you can edit them. Nothing is sent until you press Send. The anonymous option sends us the text as an email without asking for your email address.'));
       var wx = el('button', 'hs-wx', '\u00d7 Don\'t show again'); wx.type = 'button'; wx.setAttribute('aria-label', 'Hide this explanation and do not show it again');
       wx.addEventListener('click', function () { lsSet(SPWHY, '1'); if (why.parentNode) why.parentNode.removeChild(why); });
       why.appendChild(wx); s.appendChild(why);
@@ -1891,7 +1891,7 @@
     var wp = el('button', 'hs-btn a', 'Talk about the whole page'); wp.type = 'button'; wp.addEventListener('click', function () { sp.spot = null; spStart(); }); sp.pick.appendChild(wp);
     s.appendChild(sp.pick);
     sp.spotEl = el('p', 'hs-spot'); sp.spotEl.hidden = true; s.appendChild(sp.spotEl);
-    sp.go = el('p', 'hs-go', 'Press the record button and begin speaking'); s.appendChild(sp.go);
+    sp.go = el('p', 'hs-go', 'If your browser asks, allow the microphone. You can also type below.'); s.appendChild(sp.go);
     sp.live = el('div', 'hs-live'); sp.ta = el('textarea'); sp.ta.id = 'hmr-sp-text'; sp.ta.rows = 2; sp.ta.setAttribute('autocomplete', 'off'); sp.ta.setAttribute('aria-label', 'What we heard. You can edit it.'); sp.ta.placeholder = SR ? 'Your words show up here as you talk. Tap here to edit.' : 'Type here';
     sp.ta.addEventListener('focus', function () { s.classList.add('edit'); }); sp.ta.addEventListener('blur', function () { setTimeout(function () { if (doc.activeElement !== sp.ta) s.classList.remove('edit'); }, 250); });
     var tw = el('div', 'hmr-tw'); tw.appendChild(sp.ta);
@@ -1909,7 +1909,7 @@
       onSent: function () {
         sp.committed = ''; sp.sess = ''; sp.raw = ''; sp.ign = ''; sp.ta.value = ''; sp.el0 = 0; sp.spot = null; sp.spotEl.hidden = true; sp.cap.hidden = true; ldel(SPKEY); spShow();
         var lg = sp.capLogin; sp.capLogin = false;
-        setTimeout(function () { if (sp && !sp.el.hidden) closeSpeak(true, true); if (lg) { try { window.HMRDock.openDash('login'); } catch (e) { } } }, 1500);
+        setTimeout(function () { if (sp && !sp.el.hidden) closeSpeak(true, true); if (lg) { try { window.HMRDock.openDash('signup'); } catch (e) { } } }, 1500);
       }
     });
     s.appendChild(sp.sub.el);
@@ -3161,7 +3161,7 @@
   //   Speech goes only into that box. Skipped: password, number, date, color, range, checkboxes, dropdowns, read-only or disabled boxes,
   //   boxes that already have a mic, and anything marked data-hmr-nomic.
   (function () {
-    var POSKEY = 'hmr-btnpos-v1', IDS = ['hmr-back', 'hmr-pad', 'hmr-speak', 'hmr-react', 'hmr-fwd'];
+    var POSKEY = 'hmr-btnpos-v1', IDS = []; // The three-button dock stays put.
     function lsg() { try { return JSON.parse(localStorage.getItem(POSKEY) || '{}') || {}; } catch (e) { return {}; } }
     function lss(o) { try { if (Object.keys(o).length) localStorage.setItem(POSKEY, JSON.stringify(o)); else localStorage.removeItem(POSKEY); } catch (e) { } }
     var css = doc.createElement('style'); css.id = 'hmr-v67-css';
@@ -3334,250 +3334,42 @@
   })();
 
 
-  // ------------------------------------------------------------------ v6.8 (Leo, Nov 26): the HMR joystick, a rainbow mic at bottom right, layouts with a shuffle, wider panels
-  // HMR joystick: the round rainbow HMR button sits in the middle of four arrows. Each arrow is a triangle whose curved base hugs the HMR circle
-  //   (the shape you get from four circles set around the HMR button: the space between them is the arrow).
-  //   Up:    tap jumps to the top (with "Jump back" for a few seconds), hold scrolls up.
-  //   Down:  tap jumps to the bottom (with "Jump back"), hold scrolls down.
-  //   Left:  tap goes to the previous section of the page, hold keeps stepping back.
-  //   Right: tap goes to the next section, hold keeps stepping forward.
-  //   Tap HMR opens the dashboard, as before. Press HMR and move it to drag the whole joystick anywhere (saved like the other buttons).
-  // Mic (feedback): bottom right, the same size as the forward button, rainbow like the HMR button.
-  // Layouts (localStorage 'hmr-layout-v1'): Joystick (default), Right thumb, Left thumb, Reader, Classic.
-  //   "Shuffle the buttons" (in the dashboard, Right now row and Your settings) moves to the next layout and puts any dragged buttons back.
-  // Wider panels: the dashboard is up to 680px wide and the UI/UX studio up to 1040px on wide screens (phones already use the full width).
+  // v6.13: one fixed React / Dash / Mic row; no joystick or navigation controls.
+  function dockPalette(bg, fg, dark) {
+    function rgb(v) {
+      var m = /^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/i.exec(v || '');
+      return m && (m[4] === undefined || +m[4] >= 0.95) ? [+m[1], +m[2], +m[3]] : null;
+    }
+    function lum(p) {
+      return p.map(function (v) { var n = v / 255; return n <= .04045 ? n / 12.92 : Math.pow((n + .055) / 1.055, 2.4); })
+        .reduce(function (t, v, i) { return t + v * [.2126, .7152, .0722][i]; }, 0);
+    }
+    var surface = rgb(bg) || (dark ? [15,23,42] : [255,255,255]), text = rgb(fg);
+    var y = lum(surface), z = text ? lum(text) : y;
+    if (!text || (Math.max(y,z)+.05)/(Math.min(y,z)+.05) < 4.5) text = y > .179 ? [0,0,0] : [255,255,255];
+    return { surface:'rgb(' + surface.join(',') + ')', ink:'rgb(' + text.join(',') + ')' };
+  }
   (function () {
-    if (typeof hmrBtn === 'undefined' || !hmrBtn) return;
-    var LKEY = 'hmr-layout-v1';
-    var LAYS = [
-      { id: 'joy', name: 'Joystick', hint: 'ELV8 in the middle with up, down, left and right, and the mic' },
-      { id: 'rt', name: 'Right thumb', hint: 'Everything near your right thumb: back, React, mic, forward, then ELV8' },
-      { id: 'lt', name: 'Left thumb', hint: 'Everything near your left thumb: ELV8, then back, React, mic, forward' },
-      { id: 'joyr', name: 'Joystick and React', hint: 'ELV8 with its four arrows, React on the left, the mic on the right' },
-      { id: 'classic', name: 'Classic', hint: 'The old row: back, ELV8, mic, React, forward' }
-    ];
-    // v6.9 (Leo, Nov 26): the default is ELV8 with its four arrows and the mic, and no browser back or forward buttons.
-    //   Where the four arrows are around ELV8 there are no back / forward buttons; the thumb layouts drop the four arrows and keep a simple back and forward,
-    //   with React and the mic between them. The old Reader layout is the new default, so a saved 'read' becomes 'joy'.
-    function lget() { return 'joyr'; }   // v6.10 (Leo, Nov 27): one standard on every site: React left, ELV8 middle, mic right. No layout choices.
-    function lset(v) { try { if (v === 'joy') localStorage.removeItem(LKEY); else localStorage.setItem(LKEY, v); } catch (e) { } }
-    function lay(id) { for (var i = 0; i < LAYS.length; i++) if (LAYS[i].id === id) return LAYS[i]; return LAYS[0]; }
-    var cur = lget();
-    function setCls() { LAYS.forEach(function (l) { root.classList.toggle('hmr-lay-' + l.id, l.id === cur); }); }
-    setCls();
-
-    // ---- the arrow shape, in a 100 x 100 box centred on 0,0 (up arrow; the others are turned)
-    var R1 = 31, RA = 50, RC = 44, S = Math.sin(40 * Math.PI / 180) * R1, C = Math.cos(40 * Math.PI / 180) * R1;
-    var PATH = 'M' + (-S).toFixed(2) + ' ' + (-C).toFixed(2) + 'A' + R1 + ' ' + R1 + ' 0 0 1 ' + S.toFixed(2) + ' ' + (-C).toFixed(2) +
-      'A' + RC + ' ' + RC + ' 0 0 1 0 ' + (-RA) + 'A' + RC + ' ' + RC + ' 0 0 1 ' + (-S).toFixed(2) + ' ' + (-C).toFixed(2) + 'Z';
-    var DIRS = [
-      { d: 'up', rot: 0, c: ['#e0307a', '#f59e0b'], label: 'Up: tap to jump to the top, hold to scroll up' },
-      { d: 'right', rot: 90, c: ['#f59e0b', '#22c55e'], label: 'Right: tap for the next section, hold to keep going' },
-      { d: 'down', rot: 180, c: ['#06b6d4', '#3b82f6'], label: 'Down: tap to jump to the bottom, hold to scroll down' },
-      { d: 'left', rot: 270, c: ['#8b5cf6', '#e0307a'], label: 'Left: tap for the previous section, hold to keep going' }
-    ];
-    var pad = el('div', 'hmr-pad'); pad.id = 'hmr-pad'; pad.setAttribute('role', 'group'); pad.setAttribute('aria-label', 'ELV8 joystick');
-    DIRS.forEach(function (o, i) {
-      var b = el('button', 'hmr-pa'); b.type = 'button'; b.setAttribute('data-d', o.d); b.setAttribute('aria-label', o.label); b.title = o.label;
-      b.innerHTML = '<svg viewBox="-50 -50 100 100" aria-hidden="true" focusable="false"><defs><linearGradient id="hmrpg' + i + '" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="' + o.c[0] + '"/><stop offset="1" stop-color="' + o.c[1] + '"/></linearGradient></defs>' +
-        '<g transform="rotate(' + o.rot + ')"><circle class="hit" cx="0" cy="-49" r="20"/><path d="' + PATH + '" fill="url(#hmrpg' + i + ')"/></g></svg>';
-      pad.appendChild(b); o.b = b;
-    });
-    var undo = el('button', 'hmr-padundo', 'Jump back'); undo.type = 'button'; undo.hidden = true; pad.appendChild(undo);
-
-    var css = el('style'); css.id = 'hmr-v68-css';
-    css.textContent = [
-      'html,.hmr-dock{--hmr-pw:116px}@media (max-width:480px){html,.hmr-dock{--hmr-pw:104px}}@media (max-width:374px){html,.hmr-dock{--hmr-pw:90px}}',
-      // joystick (default): [space] ELV8 with four arrows [space] Mic; no back, forward or React. Equal side columns keep ELV8 centred.
-      'html.hmr-lay-joy .hmr-dock,html.hmr-lay-joyr .hmr-dock{grid-template-columns:var(--hmr-c) minmax(0,1fr) auto minmax(0,1fr) var(--hmr-c)!important}',
-      'html.hmr-lay-joy .hmr-dock>#hmr-pad,html.hmr-lay-joyr .hmr-dock>#hmr-pad{grid-column:3}html.hmr-lay-joy .hmr-dock>#hmr-speak,html.hmr-lay-joyr .hmr-dock>#hmr-speak{grid-column:5}',
-      'html.hmr-lay-joy .hmr-dock>#hmr-back,html.hmr-lay-joy .hmr-dock>.hmr-rxbtn,html.hmr-lay-joy .hmr-dock>#hmr-fwd,html.hmr-lay-joyr .hmr-dock>#hmr-back,html.hmr-lay-joyr .hmr-dock>#hmr-fwd{display:none!important}',
-      'html.hmr-lay-joyr .hmr-dock>.hmr-rxbtn{grid-column:1}',
-      // right thumb: [space] Back React Mic Forward ELV8 (no arrows around ELV8)
-      'html.hmr-lay-rt .hmr-dock{grid-template-columns:minmax(0,1fr) auto auto auto auto auto!important}html.hmr-lay-rt .hmr-dock>#hmr-back{grid-column:2}html.hmr-lay-rt .hmr-dock>.hmr-rxbtn{grid-column:3}html.hmr-lay-rt .hmr-dock>#hmr-speak{grid-column:4}html.hmr-lay-rt .hmr-dock>#hmr-fwd{grid-column:5}html.hmr-lay-rt .hmr-dock>#hmr-pad{grid-column:6}',
-      // left thumb: ELV8 Back React Mic Forward [space] (no arrows around ELV8)
-      'html.hmr-lay-lt .hmr-dock{grid-template-columns:auto auto auto auto auto minmax(0,1fr)!important}html.hmr-lay-lt .hmr-dock>#hmr-pad{grid-column:1}html.hmr-lay-lt .hmr-dock>#hmr-back{grid-column:2}html.hmr-lay-lt .hmr-dock>.hmr-rxbtn{grid-column:3}html.hmr-lay-lt .hmr-dock>#hmr-speak{grid-column:4}html.hmr-lay-lt .hmr-dock>#hmr-fwd{grid-column:5}',
-      // classic: the v6.5 row, plain ELV8 button
-      'html.hmr-lay-classic .hmr-dock>#hmr-pad{grid-column:4}',
-      'html:is(.hmr-lay-classic,.hmr-lay-rt,.hmr-lay-lt) .hmr-pa{display:none!important}html:is(.hmr-lay-classic,.hmr-lay-rt,.hmr-lay-lt) .hmr-dock{--hmr-pw:var(--hmr-hw)}',
-      '.hmr-dock>#hmr-back,.hmr-dock>.hmr-fzbtn,.hmr-dock>#hmr-pad,.hmr-dock>#hmr-speak,.hmr-dock>.hmr-rxbtn,.hmr-dock>#hmr-fwd{grid-row:1}',
-      '.hmr-dock>#hmr-pad{position:relative!important;left:auto;right:auto;bottom:auto;top:auto;margin:0!important}',
-      '.hmr-pad{pointer-events:none;width:var(--hmr-pw);height:var(--hmr-pw);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}',
-      '.hmr-pad>#hmr-hmr{position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;margin:calc(var(--hmr-hw) / -2) 0 0 calc(var(--hmr-hw) / -2)!important;z-index:2}',
-      '.hmr-pa{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;border:0;background:none!important;box-shadow:none;pointer-events:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none;outline:none}',
-      '.hmr-pa svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}',
-      '.hmr-pa path{pointer-events:visiblePainted;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;transition:filter .15s}',
-      '.hmr-pa:hover path{filter:brightness(1.15)}.hmr-pa.on path{filter:brightness(1.3);stroke-width:3}',
-      // v6.9: a bigger tap area around each arrow, centred on its tip (where people aim), and grey when that way has nowhere to go
-      '.hmr-pa .hit{fill:transparent;stroke:none;pointer-events:all}',
-      '.hmr-pa.off svg{filter:grayscale(1) drop-shadow(0 3px 6px rgba(0,0,0,.3));opacity:.5}.hmr-pa.off:hover path{filter:none}',
-      '.hmr-pa:focus-visible path{stroke:#f59e0b;stroke-width:4}',
-      '.hmr-padundo{position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);pointer-events:auto;white-space:nowrap;padding:6px 12px;border-radius:999px;border:2px solid #fff;background:#111;color:#fff;font:700 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.4)}.hmr-padundo[hidden]{display:none!important}',
-      // mic: the forward button's size, rainbow like HMR
-      '.hmr-dock>#hmr-speak{width:var(--hmr-c)!important;height:var(--hmr-c)!important;background:conic-gradient(from 210deg,#e0307a,#f59e0b,#22c55e,#06b6d4,#8b5cf6,#e0307a)!important}.hmr-dock>#hmr-speak svg{width:24px;height:24px}',
-      '.hmr-dock>#hmr-speak[aria-expanded="true"]{background:linear-gradient(135deg,#dc2626,#7f1d1d)!important}',
-      // panels open above the taller joystick
-      'html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmr-rxp,html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmr-fbp,html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmr-fzm{bottom:calc(' + BASE + ' + var(--hmr-pw) + 8px)!important}@media (min-width:720px){html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmr-spk{bottom:calc(' + BASE + ' + var(--hmr-pw) + 8px)!important}}',
-      'html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmr-spacer{height:130px!important}',
-      // wider dashboard and studio on wide screens
-      '@media (min-width:720px){.hmrd{width:min(680px,calc(100vw - 32px))!important}html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmrd:not(.hmrd-moved){bottom:calc(' + BASE + ' + 132px)!important}html:is(.hmr-lay-joy,.hmr-lay-joyr) .hmrd-toast{bottom:calc(' + BASE + ' + 138px)!important}}',
-      // v6.9 (Leo, Nov 26): on phones too, the dashboard opens above the ELV8 button, never over it
-      'html{--hmr-dockh:62px}@media (max-width:480px){html{--hmr-dockh:56px}}@media (max-width:374px){html{--hmr-dockh:48px}}',
-      'html:is(.hmr-lay-joy,.hmr-lay-joyr){--hmr-dockh:116px}@media (max-width:480px){html:is(.hmr-lay-joy,.hmr-lay-joyr){--hmr-dockh:104px}}@media (max-width:374px){html:is(.hmr-lay-joy,.hmr-lay-joyr){--hmr-dockh:90px}}',
-      '@media (max-width:719px){html .hmrd:not(.hmrd-moved){bottom:calc(' + BASE + ' + var(--hmr-dockh) + 8px)!important;left:6px!important;right:6px!important;border-radius:22px!important;border-bottom:1px solid var(--d-line)!important;max-height:calc(100dvh - ' + BASE + ' - var(--hmr-dockh) - 24px)!important;padding-bottom:12px!important}html .hmrd-toast{bottom:calc(' + BASE + ' + var(--hmr-dockh) + 14px)!important}}',
-      '@media (min-width:760px){.hmrs{width:min(1040px,calc(100vw - 32px))!important;margin-left:calc(min(1040px,calc(100vw - 32px)) / -2)!important}}',
-      '.hmrd-row:has(>[data-k="btn-shuffle"]){grid-template-columns:repeat(auto-fit,minmax(min(100%,60px),1fr));gap:6px}',   // v6.9.1: five across where they fit, and a second line on narrow phones (no button cut off)
-      '@media (max-width:420px){.hmrd-row:has(>[data-k="btn-shuffle"]) .hmrd-act{font-size:11.5px;padding:8px 2px}.hmrd-row:has(>[data-k="btn-shuffle"]) .hmrd-act .ic{width:36px;height:36px}}',
-      '@media (prefers-reduced-motion:reduce){.hmr-pa path{transition:none}}'
-    ].join('');
-    function addCss() { if (!css.parentNode && doc.head) doc.head.appendChild(css); }
-
-    function mountPad() {
+    dock.setAttribute('role', 'group'); dock.setAttribute('aria-label', 'Website controls');
+    root.classList.add('hmr-simple-dock');
+    function themeDock() {
+      if (!doc.body) return;
+      var body = getComputedStyle(doc.body), rs = getComputedStyle(root), bg = body.backgroundColor;
+      if (!bg || bg === 'transparent' || bg === 'rgba(0, 0, 0, 0)') bg = rs.backgroundColor;
+      var p = dockPalette(bg, body.color, !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches));
+      dock.style.setProperty('--simple-dock-surface', p.surface);
+      dock.style.setProperty('--simple-dock-ink', p.ink);
+    }
+    function initSimpleDock() {
+      themeDock();
       try {
-        addCss();
-        if (pad.parentNode !== dock) dock.insertBefore(pad, hmrBtn.parentNode === dock ? hmrBtn : null);
-        if (hmrBtn.parentNode !== pad) pad.insertBefore(hmrBtn, pad.firstChild);
+        var observer = new MutationObserver(themeDock);
+        observer.observe(root, { attributes:true, attributeFilter:['class','style','data-theme'] });
+        observer.observe(doc.body, { attributes:true, attributeFilter:['class','style','data-theme'] });
       } catch (e) { }
+      try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeDock); } catch (e) { }
     }
-    mountPad(); setInterval(mountPad, 3000);
-    window.addEventListener('pageshow', mountPad);
-
-    // ---- what the arrows do
-    var rm = function () { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
-    function maxY() { return Math.max(0, (root.scrollHeight || 0) - innerHeight); }
-    var undoY = null, undoT = 0;
-    function offerUndo(y) {
-      undoY = y; undo.hidden = false; clearTimeout(undoT);
-      undoT = setTimeout(function () { undo.hidden = true; undoY = null; }, 6000);
-    }
-    undo.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
-    undo.addEventListener('click', function (e) {
-      e.stopPropagation(); if (undoY === null) return;
-      try { scrollTo({ top: undoY, behavior: rm() ? 'auto' : 'smooth' }); } catch (x) { scrollTo(0, undoY); }
-      undo.hidden = true; undoY = null;
-    });
-    function jump(to) {
-      var y = scrollY;
-      if (Math.abs(y - to) < 40) { toast(to === 0 ? 'You are already at the top.' : 'You are already at the bottom.'); return; }
-      try { scrollTo({ top: to, behavior: rm() ? 'auto' : 'smooth' }); } catch (e) { scrollTo(0, to); }
-      offerUndo(y);
-    }
-    var SECSEL = 'h1,h2,h3,section[id],article,[data-hmr-section]';
-    function sections() {
-      var out = [], seen = [], n = doc.querySelectorAll(SECSEL);
-      for (var i = 0; i < n.length; i++) {
-        var e = n[i];
-        if (e.closest('[data-hmr-dock],[data-hmr-ui],[class^="hmr"],[aria-hidden="true"],nav,footer')) continue;
-        var r = e.getBoundingClientRect(); if (!r.height && !r.width) continue;
-        var y = Math.round(r.top + scrollY);
-        var dup = false; for (var j = 0; j < seen.length; j++) if (Math.abs(seen[j] - y) < 60) { dup = true; break; }
-        if (!dup) { seen.push(y); out.push(y); }
-      }
-      return out.sort(function (a, b) { return a - b; });
-    }
-    function step(dir) {
-      var ys = sections(), y = scrollY, off = 12, t = null, i;
-      if (dir > 0) { for (i = 0; i < ys.length; i++) if (ys[i] - off > y + 8) { t = ys[i] - off; break; } if (t === null) t = Math.min(maxY(), y + innerHeight * 0.85); }
-      else { for (i = ys.length - 1; i >= 0; i--) if (ys[i] - off < y - 8) { t = ys[i] - off; break; } if (t === null) t = Math.max(0, y - innerHeight * 0.85); }
-      t = Math.max(0, Math.min(maxY(), t));
-      if (Math.abs(t - y) < 4) { toast(dir > 0 ? 'This is the end of the page.' : 'This is the start of the page.'); return; }
-      try { scrollTo({ top: t, behavior: rm() ? 'auto' : 'smooth' }); } catch (e) { scrollTo(0, t); }
-    }
-    function tap(d) { if (d === 'up') jump(0); else if (d === 'down') jump(maxY()); else step(d === 'right' ? 1 : -1); }
-    // v6.9: an arrow is grey when it cannot move the page (at the top: up and left; at the bottom: down and right), and in colour as soon as it can
-    var greyT = 0;
-    function greyNow() {
-      greyT = 0; var y = scrollY || 0, top = y <= 2, bot = y >= maxY() - 2;
-      DIRS.forEach(function (o) { var off = (o.d === 'up' || o.d === 'left') ? top : bot; o.b.classList.toggle('off', off); o.b.setAttribute('aria-disabled', off ? 'true' : 'false'); });
-    }
-    function grey() { if (!greyT) greyT = requestAnimationFrame(greyNow); }
-    window.addEventListener('scroll', grey, { passive: true }); window.addEventListener('resize', grey); window.addEventListener('load', grey);
-    try { new ResizeObserver(grey).observe(doc.body); } catch (e) { }
-    grey(); setTimeout(grey, 600);
-    var hold = null;
-    function startHold(d) {
-      if (d === 'left' || d === 'right') { step(d === 'right' ? 1 : -1); hold.iv = setInterval(function () { step(d === 'right' ? 1 : -1); }, 650); return; }
-      var t0 = performance.now(), last = t0, sign = d === 'up' ? -1 : 1;
-      function f(now) {
-        if (!hold) return;
-        var dt = Math.min(50, now - last); last = now;
-        var v = Math.min(2400, 500 + (now - t0) * 1.1);   // px per second, speeding up the longer you hold
-        scrollBy(0, sign * v * dt / 1000);
-        hold.raf = requestAnimationFrame(f);
-      }
-      hold.raf = requestAnimationFrame(f);
-    }
-    function stopHold() {
-      if (!hold) return; var h = hold; hold = null;
-      clearTimeout(h.t); clearInterval(h.iv); if (h.raf) cancelAnimationFrame(h.raf);
-      h.b.classList.remove('on');
-      return h;
-    }
-    DIRS.forEach(function (o) {
-      var b = o.b;
-      b.addEventListener('pointerdown', function (e) {
-        if (e.button !== undefined && e.button !== 0) return;
-        e.stopPropagation(); e.preventDefault();
-        stopHold();
-        hold = { b: b, d: o.d, id: e.pointerId, held: false };
-        b.classList.add('on');
-        try { b.setPointerCapture(e.pointerId); } catch (x) { }
-        hold.t = setTimeout(function () { if (hold && hold.b === b) { hold.held = true; startHold(o.d); } }, 350);
-      });
-      function end(e) {
-        if (!hold || hold.b !== b || (e && e.pointerId !== hold.id)) return;
-        var h = stopHold();
-        if (h && !h.held && e && e.type === 'pointerup') tap(o.d);
-      }
-      b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); b.addEventListener('lostpointercapture', end);
-      b.addEventListener('click', function (e) { if (e.detail === 0) tap(o.d); });   // keyboard: Enter or Space
-      b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    });
-    window.addEventListener('blur', stopHold);
-
-    // ---- layouts and the shuffle
-    function applyLayout(id, say) {
-      id = 'joyr'; say = false; cur = id; setCls();
-      try { if (window.__hmrResetButtons) window.__hmrResetButtons(); } catch (e) { }
-      if (say) toast('Button layout: ' + lay(id).name + '. ' + lay(id).hint + '.', null, 4000);
-    }
-    function shuffle() { }   // v6.10: no Shuffle
-    // dashboard: a "Shuffle buttons" action in the Right now row, and the layouts in Your settings
-    function addDashItems() {
-      return;   // v6.10: no Shuffle button and no layout list in the dashboard
-      try {
-        var row = doc.querySelector('.hmrd-row');
-        if (row && !row.querySelector('[data-k="btn-shuffle"]')) {
-          var a = row.querySelector('[data-k="share"]') || row.firstElementChild;
-          if (a) {
-            var s = a.cloneNode(true); s.setAttribute('data-k', 'btn-shuffle'); s.classList.remove('on');
-            var ic = s.querySelector('.ic'); if (ic) ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>';
-            var lb = s.querySelector('span:not(.ic)'); if (lb) lb.textContent = 'Shuffle buttons'; else s.appendChild(doc.createTextNode('Shuffle buttons'));
-            s.setAttribute('aria-label', 'Shuffle the button layout. Now: ' + lay(cur).name);
-            s.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); shuffle(); s.setAttribute('aria-label', 'Shuffle the button layout. Now: ' + lay(cur).name); });
-            row.appendChild(s);
-          }
-        }
-        var ra = doc.querySelector('[data-k="reset-all"]');
-        if (ra && ra.parentNode && !ra.parentNode.querySelector('[data-k="lay-joy"]')) {
-          LAYS.forEach(function (l) {
-            var it = ra.cloneNode(true); it.setAttribute('data-k', 'lay-' + l.id);
-            var bb = it.querySelector('b'), sm = it.querySelector('small');
-            if (bb) bb.textContent = 'Button layout: ' + l.name + (l.id === cur ? ' (on)' : '');
-            if (sm) sm.textContent = l.hint;
-            it.addEventListener('click', function () {
-              applyLayout(l.id, true);
-              var all = ra.parentNode.querySelectorAll('[data-k^="lay-"]');
-              for (var i = 0; i < all.length; i++) { var x = all[i].querySelector('b'), L = lay(all[i].getAttribute('data-k').slice(4)); if (x) x.textContent = 'Button layout: ' + L.name + (L.id === cur ? ' (on)' : ''); }
-            });
-            ra.parentNode.insertBefore(it, ra);
-          });
-        }
-      } catch (e) { }
-    }
-    var dT = 0;
-    try { new MutationObserver(function () { if (!dT) dT = setTimeout(function () { dT = 0; addDashItems(); }, 120); }).observe(doc.documentElement, { childList: true, subtree: true }); } catch (e) { }
-    window.__hmrLayout = { list: LAYS, get: function () { return cur; }, set: function (id) { applyLayout(lay(id).id, false); }, shuffle: shuffle };
+    if (doc.body) initSimpleDock(); else doc.addEventListener('DOMContentLoaded', initSimpleDock, { once:true });
   })();
 
   window.HMRDock = {
@@ -3759,4 +3551,20 @@
     'html body .hmr-mic.rec svg,html body #hmr-speak.rec svg{stroke:#fff!important}';
   function add() { if (document.getElementById('hmr-clean-mic')) return; var s = document.createElement('style'); s.id = 'hmr-clean-mic'; s.textContent = css; (document.head || document.documentElement).appendChild(s); }
   if (document.head) add(); else document.addEventListener('DOMContentLoaded', add);
+})();
+
+/* v6.13 dock: load after old theme overrides so the active palette wins. */
+(function () {
+  var s = document.createElement('style'); s.id='hmr-simple-dock-css';
+  s.textContent = [
+    'html.hmr-simple-dock{--hmr-dockh:54px}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock{position:fixed!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;width:max-content!important;left:auto!important;right:max(12px,env(safe-area-inset-right))!important;bottom:max(10px,env(safe-area-inset-bottom))!important;top:auto!important;padding:4px!important;pointer-events:none!important;border-radius:14px!important}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock>button{position:relative!important;inset:auto!important;min-width:48px!important;width:auto!important;min-height:44px!important;height:44px!important;margin:0!important;padding:0 12px!important;background:var(--simple-dock-surface,#fff)!important;color:var(--simple-dock-ink,#111)!important;border:1px solid currentColor!important;border-radius:10px!important;box-shadow:0 2px 10px rgba(0,0,0,.15)!important;filter:none!important;text-shadow:none!important;transform:none!important;pointer-events:auto!important;touch-action:manipulation!important}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock>button svg{stroke:currentColor!important;filter:none!important}',
+    'html.hmr-simple-dock body #hmr-dock .hmr-hmrt{background:none!important;width:auto!important;height:auto!important;font:700 14px/1 system-ui!important}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock>button:focus-visible{outline:3px solid currentColor!important;outline-offset:2px!important}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock>button[aria-expanded="true"]{box-shadow:inset 0 0 0 1px currentColor,0 2px 10px rgba(0,0,0,.15)!important}',
+    'html.hmr-simple-dock body #hmr-dock.hmr-dock>#hmr-speak.rec{background:#b91c1c!important;color:#fff!important;border-color:#b91c1c!important}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(s);
 })();
